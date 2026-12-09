@@ -1,0 +1,76 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "neutral",
+    "code_identifier": "neutral",
+    "display_name": "Supportive Neutral (Baseline)",
+    "is_core_spec_state": true,
+    "spec_role": "Baseline companion state after task celebration settles, for missed/overdue task support, and discreet private health routines",
+    "ui_placements": [
+      "Tasks empty/supportive state",
+      "Missed task reschedule card",
+      "Private health routine check-in",
+      "Default resting idle in AI Buddy sidebar"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#8172E8",
+      "secondary_accent": "#FFF7EA",
+      "aura_gradient": [
+        "#FFF7EA",
+        "#EEEAF2"
+      ]
+    },
+    "recommended_outfit": "casual_henley",
+    "expression_details": {
+      "eyes": "Warm, attentive dark-brown eyes looking directly at user with soft catchlights",
+      "eyebrows": "Relaxed, slightly lifted friendly arch",
+      "mouth": "Gentle, warm closed-lip or soft half-smile — calm, reassuring, zero judgment",
+      "head_tilt": "Slight 4-degree friendly tilt to the right"
+    },
+    "pose_details": {
+      "framing": "Waist-up portrait (3/4 front view)",
+      "posture": "Open, balanced upright stance with relaxed shoulders",
+      "hands_and_arms": "Left hand casually resting near waist showing smartwatch, right hand lightly open in a welcoming gesture",
+      "props": []
+    },
+    "motion_and_fallback": {
+      "animated_loop": "Subtle 3.5s gentle breathing float and soft eye blink",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_neutral.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_neutral.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character portrait based on the young Indonesian man in the 3 reference photos, keeping exact likeness: warm medium-tan skin (#C99674), straight jet-black hair parted down the center with soft curtain bangs, dark brown expressive eyes, wearing a black long-sleeve Henley shirt with 3 white buttons and a dark smartwatch on his left wrist. Warm, calm, reassuring friendly smile, relaxed open waist-up posture, slight head tilt. Soft pastel cream (#FFF7EA) and subtle lavender (#8172E8) studio rim lighting, Pixar/Nintendo tactile 3D matte render style, clean isolated soft pastel backdrop, high UI readability.",
+      "negative_prompt": "sad, angry, disappointed, frowning, judgmental expression, photorealistic skin pores, harsh shadows, dark horror lighting, altered facial structure, wrong hairstyle, text, watermark"
+    }
+  }
+}

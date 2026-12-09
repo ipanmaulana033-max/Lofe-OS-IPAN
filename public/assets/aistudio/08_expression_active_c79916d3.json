@@ -1,0 +1,78 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "active",
+    "code_identifier": "active",
+    "display_name": "Energetic Active",
+    "is_core_spec_state": true,
+    "spec_role": "Sporty outfit and refreshed post-exercise pose for Health & Movement routines (safe identifier 'active')",
+    "ui_placements": [
+      "Routines fitness/movement tile",
+      "Health & Routine life area header",
+      "Activity check-in celebration"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#83D5B7",
+      "secondary_accent": "#8FC5F7",
+      "aura_gradient": [
+        "#FFF7EA",
+        "#83D5B7"
+      ]
+    },
+    "recommended_outfit": "sporty_active",
+    "expression_details": {
+      "eyes": "Bright, energized, sparkling eyes",
+      "eyebrows": "Lifted in upbeat vitality",
+      "mouth": "Refreshed, beaming toothy smile",
+      "head_tilt": "Confident upright 3-degree tilt"
+    },
+    "pose_details": {
+      "framing": "Waist-up energetic portrait",
+      "posture": "Athletic, upright, refreshed post-workout stance",
+      "hands_and_arms": "Right arm doing a light energized shoulder/arm stretch or holding a pastel water bottle, left wrist displaying fitness smartwatch",
+      "props": [
+        "Sleek pastel mint (#83D5B7) and white sports water bottle",
+        "Small crisp pastel mint vitality sparkle"
+      ]
+    },
+    "motion_and_fallback": {
+      "animated_loop": "2.6s lively energetic bounce with sparkling mint aura",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_active.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_active.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character portrait based on the young Indonesian man in the 3 reference photos, keeping exact likeness: warm medium-tan skin (#C99674), center-parted jet-black curtain bangs, bright energized eyes, and beaming toothy smile. Wearing a fresh pastel mint (#83D5B7) and crisp white (#FFFFFF) sporty athletic zip-top and smartwatch on left wrist. Energetic refreshed pose holding a pastel mint sports bottle, soft mint (#83D5B7) and sky-blue (#8FC5F7) studio rim lighting on clean cream (#FFF7EA) background, Pixar-inspired 3D cartoon render.",
+      "negative_prompt": "exhausted, panting in pain, drenched messy sweat, photorealistic, gym equipment clutter, text, watermark"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "celebrating",
+    "code_identifier": "celebrating",
+    "display_name": "Joyful Celebrating",
+    "is_core_spec_state": true,
+    "spec_role": "Confetti and cheer after completing a Daily Quest, Weekly Quest, or unlocking a milestone badge",
+    "ui_placements": [
+      "Daily Quest 3/3 completion modal/card",
+      "Milestone badge reveal toast",
+      "Brief task completion burst (1.8s)"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#FFD477",
+      "secondary_accent": "#F4AFCF",
+      "aura_gradient": [
+        "#FFD477",
+        "#F4AFCF"
+      ]
+    },
+    "recommended_outfit": "casual_henley",
+    "expression_details": {
+      "eyes": "Happy tightly curved crescent laughing eyes",
+      "eyebrows": "High joyful arch",
+      "mouth": "Wide ecstatic laugh-smile showing bright teeth",
+      "head_tilt": "Slight backward joyful tilt"
+    },
+    "pose_details": {
+      "framing": "Waist-up dynamic portrait",
+      "posture": "Upbeat celebratory hop/chest-lift",
+      "hands_and_arms": "Both hands raised in joyful double fist-pumps / cheer near shoulder level, smartwatch visible on left wrist",
+      "props": [
+        "Crisp pastel confetti ribbons and stars in lavender (#8172E8), coral (#FFA69E), butter (#FFD477), mint (#83D5B7), and pink (#F4AFCF)"
+      ]
+    },
+    "motion_and_fallback": {
+      "animated_loop": "1.8s celebratory cheer jump with pastel confetti burst (disabled when prefers-reduced-motion is active)",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_celebrating.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_celebrating.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character portrait based on the young Indonesian man in the 3 reference photos, keeping exact likeness: warm medium-tan skin (#C99674), center-parted jet-black curtain bangs, happy crescent laughing eyes, and ecstatic bright toothy smile. Wearing black long-sleeve Henley shirt with 3 white buttons and smartwatch on left wrist. Both hands raised in a cute, joyful celebratory cheer surrounded by floating pastel confetti shapes in lavender (#8172E8), coral (#FFA69E), butter yellow (#FFD477), mint (#83D5B7), and pink (#F4AFCF). Clean cream (#FFF7EA) studio background, soft 3D Pixar-inspired render.",
+      "negative_prompt": "screaming, angry face, cluttered noisy background, dark colors, photorealistic, distorted hands, text, watermark"
+    }
+  }
+}

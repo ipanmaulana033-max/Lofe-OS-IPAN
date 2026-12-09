@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var proto = typeof Window !== 'undefined' ? Window.prototype : Object.getPrototypeOf(window);
+          var winDesc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          var protoDesc = proto ? Object.getOwnPropertyDescriptor(proto, 'fetch') : null;
+          var activeDesc = winDesc || protoDesc;
+          if (activeDesc && activeDesc.get && !activeDesc.set) {
+            var currentFetch = window.fetch;
+            if (!winDesc || winDesc.configurable) {
+              Object.defineProperty(window, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get: function () { return currentFetch; },
+                set: function (nextFetch) {
+                  if (typeof nextFetch === 'function') {
+                    currentFetch = nextFetch;
+                  }
+                }
+              });
+            }
+          }
+        } catch (_) {}
+
+        window.addEventListener('error', function (event) {
+          var file = (event && event.filename) || '';
+          var msg = (event && event.message) || '';
+          if (
+            file.indexOf('chrome-extension://') === 0 ||
+            msg.indexOf('Cannot set property fetch of #<Window>') !== -1
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return true;
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event && event.reason;
+          var stack = (reason && reason.stack) || '';
+          var msg = (reason && reason.message) || String(reason || '');
+          if (
+            stack.indexOf('chrome-extension://') !== -1 ||
+            msg.indexOf('Cannot set property fetch of #<Window>') !== -1
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <title>LIFE OS — Make Every Day Count</title>
+    <meta name="description" content="Personal AI productivity companion with Smart To-Do, Calendar Schedule Proposals, Routines, Custom Reminders, and Anime Companion." />
+    <meta property="og:title" content="LIFE OS — Make Every Day Count" />
+    <meta property="og:description" content="Personal AI productivity companion with Smart To-Do, Calendar Schedule Proposals, Routines, Custom Reminders, and Anime Companion." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#8172E8" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="LIFE OS" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#FFF7EA] text-[#302D42] dark:bg-[#171524] dark:text-[#F4F2FA] antialiased selection:bg-[#8172E8]/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

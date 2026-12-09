@@ -1,0 +1,78 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "sleepy",
+    "code_identifier": "sleepy",
+    "display_name": "Cozy Sleepy",
+    "is_core_spec_state": true,
+    "spec_role": "Pajamas and sleepy expression for bedtime reminder and Quiet Hours",
+    "ui_placements": [
+      "Bedtime wind-down notification card",
+      "Settings Quiet Hours preview",
+      "Late-night Home dashboard greeting"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#8172E8",
+      "secondary_accent": "#8FC5F7",
+      "aura_gradient": [
+        "#EEEAF2",
+        "#8172E8"
+      ]
+    },
+    "recommended_outfit": "cozy_pajamas",
+    "expression_details": {
+      "eyes": "Cute drowsy half-lidded eyes with soft warm smile",
+      "eyebrows": "Soft, relaxed gentle curve",
+      "mouth": "Small adorable sleepy smile or tiny cute yawn",
+      "head_tilt": "Cozy 10-degree sleepy head tilt resting toward pillow"
+    },
+    "pose_details": {
+      "framing": "Waist-up cozy portrait",
+      "posture": "Relaxed, snuggly posture",
+      "hands_and_arms": "Hugging a soft plush pastel cloud/star pillow against chest, smartwatch visible on left wrist",
+      "props": [
+        "Fluffy pastel cream (#FFF7EA) cloud pillow",
+        "Floating pastel lavender (#8172E8) and butter (#FFD477) crescent moon & tiny 'zZz' stars"
+      ]
+    },
+    "motion_and_fallback": {
+      "animated_loop": "5.0s slow dreamy sway with gently floating pastel crescent moon and stars",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_sleepy.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_sleepy.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character portrait based on the young Indonesian man in the 3 reference photos, keeping exact likeness: warm medium-tan skin (#C99674), center-parted jet-black curtain bangs, cute drowsy half-lidded eyes, and a sweet gentle sleepy smile. Wearing soft pastel lavender (#8172E8) cotton pajamas with cream piping (#FFF7EA), hugging a fluffy cream cloud pillow, with a tiny floating pastel butter-yellow (#FFD477) crescent moon and lavender stars nearby. Soft dreamy pastel twilight studio lighting, Pixar-style 3D cartoon render.",
+      "negative_prompt": "insomnia, dark eye bags, distressed, dark black background, photorealistic, text, watermark"
+    }
+  }
+}

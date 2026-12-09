@@ -1,0 +1,533 @@
+{
+  "schema": "life-os.character-master-spec.v1.2",
+  "character": {
+    "character_id": "life_os_companion_user_v1",
+    "version": "1.2.0",
+    "spec_reference": "LIFE_OS_UI_UX_Design_Specification_v1.1",
+    "brand_concept": "Colorful Pastel UI + 2D Cel-Shaded Vector Personal Companion",
+    "product_promise": "Make Every Day Count.",
+    "personality": {
+      "archetype": "Cheerful & Cute Personal AI Companion",
+      "traits": [
+        "cheerful",
+        "cute",
+        "encouraging",
+        "curious",
+        "warm",
+        "optimistic"
+      ],
+      "tone_guardrails": {
+        "friendly_not_childish": true,
+        "guilt_free_encouragement": true,
+        "allow_negative_or_disappointed_expressions": false,
+        "discreet_mode_for_private_health": true
+      }
+    }
+  },
+  "design_tokens": {
+    "brand": {
+      "lavender": "#8172E8",
+      "coral": "#FFA69E",
+      "butter": "#FFD477",
+      "mint": "#83D5B7",
+      "sky": "#8FC5F7",
+      "pink": "#F4AFCF"
+    },
+    "surface": {
+      "cream": "#FFF7EA",
+      "white": "#FFFFFF"
+    },
+    "text": {
+      "ink": "#302D42",
+      "muted": "#777487"
+    },
+    "border": {
+      "soft": "#EEEAF2"
+    }
+  },
+  "visual_identity_anchors": {
+    "art_style": "2D clean flat-vector & cel-shaded cartoon character illustration (matching 'Karakter Animasi Incu V1.jpg' and the 'LIFE OS Character Asset Sheet'), crisp uniform dark-ink linework (#1E1D26), smooth two-tone cel shading, rounded friendly semi-chibi proportions, high UI readability at 40px-260px sizes",
+    "rendering_rules": {
+      "dimension": "2D vector / clean cel-shaded illustration (NOT 3D Pixar render)",
+      "linework": "Clean, consistent dark-ink outlines (#1E1D26) around silhouette, hair, glasses, hands, and clothing folds",
+      "shading": "Soft 2-tone flat cel-shading with subtle warm subsurface blush on cheeks"
+    },
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:3.5 to 1:4.5 semi-chibi stylized 2D companion",
+      "silhouette": "Approachable, compact torso, expressive oversized head and hands for clear readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft rounded-oval face with prominent cute ears and warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Jet-black hair with clean dark outline, medium-short textured top with center-parted soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive dark-brown eyes with soft white catchlights, transitioning into joyful curved crescent eye-smiles in upbeat moods",
+        "eyebrows": "Natural thick expressive dark eyebrows positioned cleanly above glasses frames"
+      },
+      "signature_glasses": {
+        "enabled_by_default": true,
+        "style": "Thin round dark-ink/tortoiseshell frame glasses (#23222A)"
+      },
+      "facial_hair": {
+        "style": "Subtle sparse light-ink chin and jawline stubble dots (signature character detail from 'Karakter Animasi Incu V1.jpg')"
+      },
+      "signature_smile": "Warm closed-lip gentle smile for calm/focused states, and bright open-tooth smile for greeting/celebrating/active states"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "customization_system": {
+    "component_props": [
+      "mood",
+      "size",
+      "outfit",
+      "accessory",
+      "animated"
+    ],
+    "sizes_px": {
+      "xs": 40,
+      "sm": 64,
+      "md": 112,
+      "lg": 180,
+      "hero": 260
+    },
+    "outfits": {
+      "casual_henley": {
+        "label": "Everyday Black Henley",
+        "top": "Charcoal-black long-sleeve Henley shirt (#23222A) with 3 small light-grey placket buttons",
+        "bottom": "Light grey chino pants (#B8BEC6)",
+        "footwear": "White sneakers with dark navy/black and orange accents",
+        "unlock_requirement": "default"
+      },
+      "graphic_tee_black": {
+        "label": "Classic Graphic Black Tee",
+        "top": "Black crew-neck t-shirt (#202026) with silver-white framed emblem",
+        "bottom": "Light grey chino pants (#B8BEC6)",
+        "footwear": "White sneakers with black stripes",
+        "unlock_requirement": "default"
+      },
+      "graphic_tee_olive": {
+        "label": "Cafe Olive Graphic Tee",
+        "top": "Dark olive green t-shirt (#394236) with coral-orange 'SHIFT' graphic",
+        "bottom": "Light grey chino pants (#B8BEC6)",
+        "footwear": "White sneakers with black stripes",
+        "unlock_requirement": "default"
+      },
+      "sporty_active": {
+        "label": "Pastel Mint Activewear",
+        "top": "Pastel mint (#83D5B7) and crisp white (#FFFFFF) breathable athletic zip-top",
+        "bottom": "Charcoal athletic joggers (#302D42)",
+        "footwear": "White & mint running sneakers",
+        "unlock_requirement": "default_for_active_state"
+      },
+      "cozy_pajamas": {
+        "label": "Lavender Cloud Pajamas",
+        "top": "Soft pastel lavender (#8172E8) cotton pajama button-up with cream piping (#FFF7EA)",
+        "bottom": "Matching pastel lavender pajama pants",
+        "footwear": "Cream plush indoor slippers (#FFF7EA)",
+        "unlock_requirement": "default_for_sleepy_state"
+      },
+      "pastel_cardigan": {
+        "label": "Butter Cream Cozy Knit",
+        "top": "Soft butter-yellow (#FFD477) knit cardigan over white crew tee (#FFFFFF)",
+        "bottom": "Light grey chino pants (#B8BEC6)",
+        "footwear": "Cream slip-on loafers",
+        "unlock_requirement": "badge_weekly_consistency_1"
+      }
+    },
+    "accessories": {
+      "round_glasses": {
+        "label": "Thin Round Ink/Tortoiseshell Glasses",
+        "default": true,
+        "unlock_requirement": "default"
+      },
+      "smartwatch": {
+        "label": "Daily Smartwatch",
+        "default": true,
+        "unlock_requirement": "default"
+      },
+      "focus_headphones": {
+        "label": "Pastel Lavender Over-Ear Headphones",
+        "default": false,
+        "unlock_requirement": "badge_deep_focus_5"
+      },
+      "star_pin": {
+        "label": "Golden Quest Star Lapel Pin",
+        "default": false,
+        "unlock_requirement": "level_3_cosmetic"
+      }
+    }
+  },
+  "reaction_state_machine": {
+    "app_launch_morning": "greeting",
+    "ai_buddy_generating": "thinking",
+    "task_completed": {
+      "transient_mood": "celebrating",
+      "duration_ms": 1800,
+      "settle_mood": "neutral"
+    },
+    "daily_quest_completed": {
+      "transient_mood": "celebrating",
+      "duration_ms": 3000,
+      "show_xp_toast": true,
+      "settle_mood": "encouraging"
+    },
+    "task_missed_or_overdue": {
+      "mood": "neutral",
+      "secondary_prompt_mood": "encouraging",
+      "copy_tone": "Supportive, non-judgmental reschedule offer"
+    },
+    "overloaded_schedule": {
+      "mood": "encouraging",
+      "copy_tone": "Gentle priority review and break reminder"
+    },
+    "routine_workout_or_movement": "active",
+    "routine_private_health": {
+      "mood": "neutral",
+      "discreet_mode": true
+    },
+    "evening_wind_down": "resting",
+    "quiet_hours_bedtime": "sleepy"
+  },
+  "expressions": {
+    "neutral": {
+      "id": "neutral",
+      "display_name": "Supportive Neutral (Baseline)",
+      "asset_sheet_grid": {
+        "row": 1,
+        "col": 1
+      },
+      "spec_role": "Baseline companion state after task celebration settles, for missed/overdue task support, and discreet private health routines",
+      "ui_placements": [
+        "Tasks empty/supportive state",
+        "Missed task reschedule card",
+        "Private health routine check-in",
+        "Default resting idle in AI Buddy sidebar"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#8172E8",
+        "secondary_accent": "#FFF7EA",
+        "aura_gradient": [
+          "#FFF7EA",
+          "#EEEAF2"
+        ]
+      },
+      "recommended_outfit": "casual_henley",
+      "expression_details": {
+        "eyes": "Warm, attentive dark-brown eyes behind round glasses looking directly at user with soft catchlights",
+        "eyebrows": "Relaxed, slightly lifted friendly arch",
+        "mouth": "Gentle, warm closed-lip smile — calm, reassuring, zero judgment",
+        "head_tilt": "Slight 4-degree friendly tilt"
+      },
+      "pose_details": {
+        "framing": "Waist-up front-facing portrait",
+        "posture": "Open, balanced upright stance with relaxed shoulders",
+        "hands_and_arms": "Arms relaxed neatly at sides",
+        "props": []
+      },
+      "motion_and_fallback": {
+        "animated_loop": "Subtle 3.5s gentle breathing float and soft eye blink",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_neutral.webp"
+      }
+    },
+    "greeting": {
+      "id": "greeting",
+      "display_name": "Cheerful Greeting",
+      "asset_sheet_grid": {
+        "row": 1,
+        "col": 2
+      },
+      "spec_role": "Cheerful wave for morning welcome, onboarding screen, and Home GreetingHeader",
+      "ui_placements": [
+        "Home Dashboard GreetingHeader",
+        "Onboarding Welcome Screen",
+        "First daily check-in"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#FFD477",
+        "secondary_accent": "#8172E8",
+        "aura_gradient": [
+          "#FFF7EA",
+          "#FFD477"
+        ]
+      },
+      "recommended_outfit": "casual_henley",
+      "expression_details": {
+        "eyes": "Bright, joyful crescent eye-smile behind round glasses",
+        "eyebrows": "Lifted cheerfully",
+        "mouth": "Signature wide, bright toothy smile",
+        "head_tilt": "Playful 7-degree upbeat tilt"
+      },
+      "pose_details": {
+        "framing": "Waist-up front-facing portrait",
+        "posture": "Energetic, upright, welcoming stance",
+        "hands_and_arms": "Right hand raised at shoulder height in an open cheerful wave, left hand relaxed at side",
+        "props": [
+          "Two small floating pastel butter-yellow (#FFD477) 4-point sparkles near waving hand"
+        ]
+      },
+      "motion_and_fallback": {
+        "animated_loop": "2.2s friendly hand wave entrance settling into bright idle bounce",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_greeting.webp"
+      }
+    },
+    "thinking": {
+      "id": "thinking",
+      "display_name": "Curious Thinking",
+      "asset_sheet_grid": {
+        "row": 1,
+        "col": 3
+      },
+      "spec_role": "Hand on chin while AI Buddy prepares a response, breaks down a project, or checks calendar conflicts",
+      "ui_placements": [
+        "AI Buddy chat typing/thinking indicator",
+        "Calendar AI schedule proposal card",
+        "Project step breakdown generator"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#8172E8",
+        "secondary_accent": "#8FC5F7",
+        "aura_gradient": [
+          "#EEEAF2",
+          "#8FC5F7"
+        ]
+      },
+      "recommended_outfit": "graphic_tee_olive",
+      "expression_details": {
+        "eyes": "Eyes glancing playfully upward-right toward thought bubble",
+        "eyebrows": "One eyebrow curiously raised, other relaxed",
+        "mouth": "Cute closed-lip thoughtful smile",
+        "head_tilt": "8-degree inquisitive head tilt"
+      },
+      "pose_details": {
+        "framing": "Chest-up 3/4 portrait",
+        "posture": "Slightly leaned in as if pondering a fun puzzle",
+        "hands_and_arms": "Left hand with smartwatch resting gently against chin, right arm supporting left elbow",
+        "props": [
+          "Cute fluffy white thought cloud with lavender (#8172E8) and sky-blue (#8FC5F7) 4-point sparkles"
+        ]
+      },
+      "motion_and_fallback": {
+        "animated_loop": "2.8s gentle head nod with pulsing pastel lavender/sky thought cloud",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_thinking.webp"
+      }
+    },
+    "encouraging": {
+      "id": "encouraging",
+      "display_name": "Supportive Encouraging",
+      "asset_sheet_grid": {
+        "row": 1,
+        "col": 4
+      },
+      "spec_role": "Thumbs-up gesture for overloaded days, priority reviews, and streak continuation",
+      "ui_placements": [
+        "Overloaded day gentle banner",
+        "Streak 'continue today' card",
+        "AI Buddy motivational nudge"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#FFA69E",
+        "secondary_accent": "#83D5B7",
+        "aura_gradient": [
+          "#FFF7EA",
+          "#FFA69E"
+        ]
+      },
+      "recommended_outfit": "graphic_tee_black",
+      "expression_details": {
+        "eyes": "Warm, confident, sparkling eyes behind round glasses",
+        "eyebrows": "Uplifted, enthusiastic arch",
+        "mouth": "Warm, encouraging closed-lip smile",
+        "head_tilt": "5-degree confident nod tilt"
+      },
+      "pose_details": {
+        "framing": "Waist-up portrait",
+        "posture": "Upright, supportive forward energy",
+        "hands_and_arms": "Right hand giving a crisp, friendly thumbs-up gesture in foreground",
+        "props": [
+          "Small floating pastel coral (#FFA69E) heart and butter (#FFD477) sparkle"
+        ]
+      },
+      "motion_and_fallback": {
+        "animated_loop": "2.4s upbeat thumbs-up bounce with warm glow pulse",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_encouraging.webp"
+      }
+    },
+    "celebrating": {
+      "id": "celebrating",
+      "display_name": "Joyful Celebrating",
+      "asset_sheet_grid": {
+        "row": 2,
+        "col": 1
+      },
+      "spec_role": "Confetti and cheer after completing a Daily Quest, Weekly Quest, or unlocking a milestone badge",
+      "ui_placements": [
+        "Daily Quest 3/3 completion modal/card",
+        "Milestone badge reveal toast",
+        "Brief task completion burst (1.8s)"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#FFD477",
+        "secondary_accent": "#F4AFCF",
+        "aura_gradient": [
+          "#FFD477",
+          "#F4AFCF"
+        ]
+      },
+      "recommended_outfit": "casual_henley",
+      "expression_details": {
+        "eyes": "Happy tightly curved crescent laughing eyes",
+        "eyebrows": "High joyful arch",
+        "mouth": "Wide ecstatic open-tooth laugh-smile",
+        "head_tilt": "Slight joyful tilt"
+      },
+      "pose_details": {
+        "framing": "Waist-up dynamic portrait",
+        "posture": "Upbeat celebratory cheer",
+        "hands_and_arms": "Both hands raised in joyful double fist-pumps near shoulder level, smartwatch visible on left wrist",
+        "props": [
+          "Pastel confetti ribbons and sparkles in lavender (#8172E8), coral (#FFA69E), butter (#FFD477), mint (#83D5B7), and pink (#F4AFCF)"
+        ]
+      },
+      "motion_and_fallback": {
+        "animated_loop": "1.8s celebratory cheer jump with pastel confetti burst",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_celebrating.webp"
+      }
+    },
+    "focused": {
+      "id": "focused",
+      "display_name": "Calm Focused",
+      "asset_sheet_grid": {
+        "row": 2,
+        "col": 2
+      },
+      "spec_role": "Studying or working at a desk during active priority tasks or focus sessions",
+      "ui_placements": [
+        "PriorityTaskCard active focus mode",
+        "Projects detail header",
+        "Deep work timer / Today view"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#8172E8",
+        "secondary_accent": "#8FC5F7",
+        "aura_gradient": [
+          "#FFF7EA",
+          "#8172E8"
+        ]
+      },
+      "recommended_outfit": "casual_henley",
+      "expression_details": {
+        "eyes": "Attentive, steady dark-brown eyes focused gently on laptop screen",
+        "eyebrows": "Slightly lowered in calm, pleasant concentration",
+        "mouth": "Soft, determined closed-lip smile",
+        "head_tilt": "Slight forward 6-degree engaged lean"
+      },
+      "pose_details": {
+        "framing": "Waist-up seated desk composition (3/4 view)",
+        "posture": "Neat seated posture leaning slightly toward minimalist pastel desk",
+        "hands_and_arms": "Hands poised lightly over a sleek white-and-lavender laptop keyboard with smartwatch visible on left wrist",
+        "props": [
+          "Minimalist white-and-lavender (#8172E8) laptop",
+          "Pastel butter (#FFD477) pocket notebook and pen on cream desk"
+        ]
+      },
+      "motion_and_fallback": {
+        "animated_loop": "4.0s subtle typing finger movement and soft screen glow",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_focused.webp"
+      }
+    },
+    "resting": {
+      "id": "resting",
+      "display_name": "Cozy Resting",
+      "asset_sheet_grid": {
+        "row": 2,
+        "col": 3
+      },
+      "spec_role": "Calm pose for evening wind-down, break suggestions, and completed daily review",
+      "ui_placements": [
+        "Evening Home dashboard wind-down header",
+        "Break reminder card",
+        "Weekly Insights reflection prompt"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#FFA69E",
+        "secondary_accent": "#FFD477",
+        "aura_gradient": [
+          "#FFF7EA",
+          "#FFA69E"
+        ]
+      },
+      "recommended_outfit": "pastel_cardigan",
+      "expression_details": {
+        "eyes": "Soft, closed relaxed smiling eyes",
+        "eyebrows": "Completely relaxed",
+        "mouth": "Peaceful, content gentle smile",
+        "head_tilt": "Soft 5-degree relaxed tilt"
+      },
+      "pose_details": {
+        "framing": "Chest-up seated cozy armchair portrait",
+        "posture": "Laid-back, shoulders dropped in comfort",
+        "hands_and_arms": "Holding a warm pastel coral ceramic mug with gentle steam swirl",
+        "props": [
+          "Matte ceramic mug in pastel coral (#FFA69E) with soft stylized steam curl",
+          "Cozy cream armchair backdrop"
+        ]
+      },
+      "motion_and_fallback": {
+        "animated_loop": "4.5s gentle mug sway and rising pastel steam curl",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_resting.webp"
+      }
+    },
+    "active": {
+      "id": "active",
+      "display_name": "Energetic Active",
+      "asset_sheet_grid": {
+        "row": 2,
+        "col": 4
+      },
+      "spec_role": "Sporty outfit and refreshed post-exercise pose for Health & Movement routines",
+      "ui_placements": [
+        "Routines fitness/movement tile",
+        "Health & Routine life area header",
+        "Activity check-in celebration"
+      ],
+      "theme_tokens": {
+        "primary_accent": "#83D5B7",
+        "secondary_accent": "#8FC5F7",
+        "aura_gradient": [
+          "#FFF7EA",
+          "#83D5B7"
+        ]
+      },
+      "recommended_outfit": "sporty_active",
+      "expression_details": {
+        "eyes": "Bright, energized, open eyes behind round glasses",
+        "eyebrows": "Lifted in upbeat vitality",
+        "mouth": "Refreshed, beaming open-tooth smile",
+        "head_tilt": "Confident upright 3-degree tilt"
+      },
+      "pose_details": {
+        "framing": "Waist-up energetic portrait",
+        "posture": "Athletic, upright, refreshed post-workout stance",
+        "hands_and_arms": "Right hand holding a pastel mint sports water bottle, left arm bent energetically",
+        "props": [
+          "Sleek pastel mint (#83D5B7) sports water bottle"
+        ]
+      },
+      "motion_and_fallback": {
+        "animated_loop": "2.6s lively energetic bounce with sparkling mint aura",
+        "reduced_motion_fallback": "/assets/avatar/static/user_v1_active.webp"
+      }
+    }
+  }
+}

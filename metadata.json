@@ -1,0 +1,6 @@
+{
+  "name": "LIFE OS",
+  "description": "Personal AI productivity companion with Smart To-Do, Calendar Schedule Proposals, Routines, Gamification, and Anime Voice Companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

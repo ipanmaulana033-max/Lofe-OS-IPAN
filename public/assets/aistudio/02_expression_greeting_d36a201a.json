@@ -1,0 +1,77 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "greeting",
+    "code_identifier": "greeting",
+    "display_name": "Cheerful Greeting",
+    "is_core_spec_state": true,
+    "spec_role": "Cheerful wave for morning welcome, onboarding screen, and Home GreetingHeader",
+    "ui_placements": [
+      "Home Dashboard GreetingHeader",
+      "Onboarding Welcome Screen",
+      "First daily check-in"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#FFD477",
+      "secondary_accent": "#8172E8",
+      "aura_gradient": [
+        "#FFF7EA",
+        "#FFD477"
+      ]
+    },
+    "recommended_outfit": "casual_henley",
+    "expression_details": {
+      "eyes": "Bright, joyful crescent eye-smile with sparkling catchlights",
+      "eyebrows": "Lifted cheerfully",
+      "mouth": "Signature wide, bright toothy smile from reference photos",
+      "head_tilt": "Playful 7-degree upbeat tilt"
+    },
+    "pose_details": {
+      "framing": "Waist-up portrait (front-facing)",
+      "posture": "Energetic, upright, leaning slightly forward to say hello",
+      "hands_and_arms": "Right hand raised at shoulder height in an open cheerful wave, left hand relaxed at side with smartwatch visible",
+      "props": [
+        "Subtle floating pastel butter-yellow (#FFD477) morning sun-sparkle icon near waving hand"
+      ]
+    },
+    "motion_and_fallback": {
+      "animated_loop": "2.2s friendly hand wave entrance settling into bright idle bounce",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_greeting.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_greeting.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character portrait based on the young Indonesian man in the 3 reference photos, keeping exact facial likeness: warm medium-tan skin (#C99674), center-parted jet-black curtain bangs, joyful crescent eye-smile, and wide bright toothy smile. Wearing black long-sleeve Henley shirt with 3 white buttons and dark smartwatch on left wrist. Right hand raised in a cheerful, cute welcoming wave, energetic upright waist-up pose, subtle pastel butter-yellow (#FFD477) and lavender (#8172E8) soft studio lighting on a clean warm cream (#FFF7EA) pastel background, tactile Pixar-inspired 3D render.",
+      "negative_prompt": "stiff robotic wave, sad, tired, photorealistic, harsh contrast, cluttered background, changed facial features, text, watermark"
+    }
+  }
+}

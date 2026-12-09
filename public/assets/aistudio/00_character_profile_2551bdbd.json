@@ -1,0 +1,229 @@
+{
+  "schema": "life-os.character-profile.v1.1",
+  "design_tokens": {
+    "brand": {
+      "lavender": "#8172E8",
+      "coral": "#FFA69E",
+      "butter": "#FFD477",
+      "mint": "#83D5B7",
+      "sky": "#8FC5F7",
+      "pink": "#F4AFCF"
+    },
+    "surface": {
+      "cream": "#FFF7EA",
+      "white": "#FFFFFF"
+    },
+    "text": {
+      "ink": "#302D42",
+      "muted": "#777487"
+    },
+    "border": {
+      "soft": "#EEEAF2"
+    }
+  },
+  "character": {
+    "character_id": "life_os_companion_user_v1",
+    "version": "1.1.0",
+    "spec_reference": "LIFE_OS_UI_UX_Design_Specification_v1.1",
+    "brand_concept": "Colorful Pastel + Personal 3D Character",
+    "product_promise": "Make Every Day Count.",
+    "personality": {
+      "archetype": "Cheerful & Cute Personal AI Companion",
+      "traits": [
+        "cheerful",
+        "cute",
+        "encouraging",
+        "curious",
+        "warm",
+        "optimistic"
+      ],
+      "tone_guardrails": {
+        "friendly_not_childish": true,
+        "guilt_free_encouragement": true,
+        "allow_negative_or_disappointed_expressions": false,
+        "discreet_mode_for_private_health": true
+      }
+    },
+    "reference_photos": [
+      {
+        "id": "ref_full_body_henley",
+        "filename": "WhatsApp Image 2026-12-08 at 08.45.36.jpg",
+        "captured_details": [
+          "Full-body standing posture with relaxed friendly stance",
+          "Black long-sleeve Henley shirt with 3 white placket buttons",
+          "Light-grey slim-straight chino trousers",
+          "White low-top sneakers with black side stripes",
+          "Dark rectangular smartwatch on left wrist"
+        ]
+      },
+      {
+        "id": "ref_portrait_black_tee",
+        "filename": "WhatsApp Image 2026-12-08 at 08.45.35 (1).jpeg",
+        "captured_details": [
+          "Close-up facial likeness and joyful toothy smile",
+          "Center-parted dark curtain bangs framing forehead to brow level",
+          "Relaxed black crew-neck graphic t-shirt with silver-white vintage framed motif",
+          "Warm approachable seated posture"
+        ]
+      },
+      {
+        "id": "ref_portrait_olive_tee_chin_pose",
+        "filename": "WhatsApp Image 2026-12-08 at 08.45.35.jpeg",
+        "captured_details": [
+          "Signature chin-resting-on-left-hand pose (direct anchor for 'thinking' state)",
+          "Olive-dark-green crew-neck t-shirt with red-orange 'SHIFT' typography and blue wave graphic",
+          "Olive-grey ribbed smartwatch strap on left wrist",
+          "Bright eye-smile and warm medium-tan skin tone"
+        ]
+      }
+    ],
+    "visual_identity_anchors": {
+      "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+      "subject_demographics": "Young Indonesian male",
+      "proportions": {
+        "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+        "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+      },
+      "facial_features": {
+        "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+        "skin_tone": {
+          "base_hex": "#C99674",
+          "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+        },
+        "hair": {
+          "color_hex": "#1E1D26",
+          "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+        },
+        "eyes_and_brows": {
+          "eye_color_hex": "#2B211E",
+          "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+          "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+        },
+        "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+      },
+      "signature_accessory": {
+        "item": "Rectangular modern smartwatch on left wrist",
+        "strap_color_hex": "#3A3F3B"
+      }
+    },
+    "customization_system": {
+      "component_props": [
+        "mood",
+        "size",
+        "outfit",
+        "accessory",
+        "animated"
+      ],
+      "sizes_px": {
+        "xs": 40,
+        "sm": 64,
+        "md": 112,
+        "lg": 180,
+        "hero": 260
+      },
+      "outfits": {
+        "casual_henley": {
+          "label": "Everyday Black Henley",
+          "source": "Photo 1 Reference",
+          "top": "Black long-sleeve Henley shirt (#23222A) with 3 white buttons",
+          "bottom": "Light grey chino pants (#B8BEC6)",
+          "footwear": "White sneakers with black stripes",
+          "unlock_requirement": "default"
+        },
+        "graphic_tee_black": {
+          "label": "Classic Graphic Black Tee",
+          "source": "Photo 2 Reference",
+          "top": "Black crew-neck t-shirt (#202026) with silver-white framed emblem",
+          "bottom": "Light grey chino pants (#B8BEC6)",
+          "footwear": "White sneakers with black stripes",
+          "unlock_requirement": "default"
+        },
+        "graphic_tee_olive": {
+          "label": "Cafe Olive Graphic Tee",
+          "source": "Photo 3 Reference",
+          "top": "Dark olive green t-shirt (#394236) with coral-orange 'SHIFT' graphic",
+          "bottom": "Light grey chino pants (#B8BEC6)",
+          "footwear": "White sneakers with black stripes",
+          "unlock_requirement": "default"
+        },
+        "sporty_active": {
+          "label": "Pastel Mint Activewear",
+          "source": "LIFE OS Active State",
+          "top": "Pastel mint (#83D5B7) and crisp white (#FFFFFF) breathable athletic zip-top",
+          "bottom": "Charcoal athletic joggers (#302D42)",
+          "footwear": "White & mint running sneakers",
+          "unlock_requirement": "default_for_active_state"
+        },
+        "cozy_pajamas": {
+          "label": "Lavender Cloud Pajamas",
+          "source": "LIFE OS Sleepy State",
+          "top": "Soft pastel lavender (#8172E8) cotton pajama button-up with cream piping (#FFF7EA)",
+          "bottom": "Matching pastel lavender pajama pants",
+          "footwear": "Cream plush indoor slippers (#FFF7EA)",
+          "unlock_requirement": "default_for_sleepy_state"
+        },
+        "pastel_cardigan": {
+          "label": "Butter Cream Cozy Knit",
+          "source": "Cosmetic Unlockable / Resting",
+          "top": "Soft butter-yellow (#FFD477) knit cardigan over white crew tee (#FFFFFF)",
+          "bottom": "Light grey chino pants (#B8BEC6)",
+          "footwear": "Cream slip-on loafers",
+          "unlock_requirement": "badge_weekly_consistency_1"
+        }
+      },
+      "accessories": {
+        "smartwatch": {
+          "label": "Daily Smartwatch",
+          "default": true,
+          "unlock_requirement": "default"
+        },
+        "round_glasses": {
+          "label": "Thin Tortoiseshell / Ink Glasses",
+          "default": false,
+          "unlock_requirement": "user_toggle_in_settings"
+        },
+        "focus_headphones": {
+          "label": "Pastel Lavender Over-Ear Headphones",
+          "default": false,
+          "unlock_requirement": "badge_deep_focus_5"
+        },
+        "star_pin": {
+          "label": "Golden Quest Star Lapel Pin",
+          "default": false,
+          "unlock_requirement": "level_3_cosmetic"
+        }
+      }
+    },
+    "reaction_state_machine": {
+      "app_launch_morning": "greeting",
+      "ai_buddy_generating": "thinking",
+      "task_completed": {
+        "transient_mood": "celebrating",
+        "duration_ms": 1800,
+        "settle_mood": "neutral"
+      },
+      "daily_quest_completed": {
+        "transient_mood": "celebrating",
+        "duration_ms": 3000,
+        "show_xp_toast": true,
+        "settle_mood": "encouraging"
+      },
+      "task_missed_or_overdue": {
+        "mood": "neutral",
+        "secondary_prompt_mood": "encouraging",
+        "copy_tone": "Supportive, non-judgmental reschedule offer"
+      },
+      "overloaded_schedule": {
+        "mood": "encouraging",
+        "copy_tone": "Gentle priority review and break reminder"
+      },
+      "routine_workout_or_movement": "active",
+      "routine_private_health": {
+        "mood": "neutral",
+        "discreet_mode": true
+      },
+      "evening_wind_down": "resting",
+      "quiet_hours_bedtime": "sleepy"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "focused",
+    "code_identifier": "focused",
+    "display_name": "Calm Focused",
+    "is_core_spec_state": true,
+    "spec_role": "Studying or working at a desk during active priority tasks or focus sessions",
+    "ui_placements": [
+      "PriorityTaskCard active focus mode",
+      "Projects detail header",
+      "Deep work timer / Today view"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#8172E8",
+      "secondary_accent": "#8FC5F7",
+      "aura_gradient": [
+        "#FFF7EA",
+        "#8172E8"
+      ]
+    },
+    "recommended_outfit": "casual_henley",
+    "expression_details": {
+      "eyes": "Attentive, steady dark-brown eyes focused gently on screen/notebook",
+      "eyebrows": "Slightly lowered in calm, pleasant concentration (never furrowed in anger)",
+      "mouth": "Soft, determined closed-lip smile",
+      "head_tilt": "Slight forward 6-degree engaged lean"
+    },
+    "pose_details": {
+      "framing": "Waist-up seated desk composition (3/4 view)",
+      "posture": "Neat seated posture leaning slightly toward a minimalist pastel desk",
+      "hands_and_arms": "Hands poised lightly over a sleek matte-white laptop keyboard with smartwatch visible on left wrist",
+      "props": [
+        "Minimalist white-and-lavender (#8172E8) laptop",
+        "Pastel butter (#FFD477) pocket notebook and pen on cream desk"
+      ]
+    },
+    "motion_and_fallback": {
+      "animated_loop": "4.0s subtle typing finger movement and soft screen glow",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_focused.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_focused.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character scene based on the young Indonesian man in the 3 reference photos, keeping exact likeness: warm medium-tan skin (#C99674), center-parted jet-black curtain bangs, calm attentive dark-brown eyes, and a soft determined smile. Wearing black long-sleeve Henley shirt with 3 white buttons and smartwatch on left wrist. Seated at a clean minimalist cream desk (#FFF7EA) working happily on a sleek white laptop with a pastel lavender (#8172E8) accent and a small butter-yellow (#FFD477) notebook beside him. Soft pastel studio lighting, Pixar-inspired 3D cartoon render.",
+      "negative_prompt": "stressed, exhausted, frowning, messy cluttered desk, dark office, photorealistic, text, watermark"
+    }
+  }
+}

@@ -1,0 +1,674 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, preferences, avatar customization, and cosmetic gamification progression.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16
+        },
+        "preferredAiProvider": {
+          "type": "string",
+          "enum": ["gemini", "deepseek"]
+        },
+        "workdayStart": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "workdayEnd": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "quietHoursStart": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "quietHoursEnd": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "avatarOutfit": {
+          "type": "string",
+          "enum": [
+            "casual_henley",
+            "graphic_tee_black",
+            "graphic_tee_olive",
+            "sporty_active",
+            "cozy_pajamas",
+            "pastel_cardigan"
+          ]
+        },
+        "avatarAccessory": {
+          "type": "string",
+          "enum": ["smartwatch", "round_glasses", "focus_headphones", "star_pin"]
+        },
+        "voiceEnabled": {
+          "type": "boolean"
+        },
+        "sfxEnabled": {
+          "type": "boolean"
+        },
+        "reducedMotion": {
+          "type": "boolean"
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "timezone",
+        "preferredAiProvider",
+        "xp",
+        "level",
+        "avatarOutfit",
+        "avatarAccessory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Life area project with goal, status, target date, and next action.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "completed", "archived"]
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "nextAction": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "accentTone": {
+          "type": "string",
+          "enum": ["lavender", "coral", "butter", "mint", "sky", "pink"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "category", "status", "accentTone", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Smart to-do task owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "blocked", "done", "archived"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["P1", "P2", "P3", "P4"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "dueTime": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "estimatedMinutes": {
+          "type": "integer"
+        },
+        "isDailyFocus": {
+          "type": "boolean"
+        },
+        "xpAwarded": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "assistant", "recommendation", "recurring"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "status",
+        "priority",
+        "isDailyFocus",
+        "xpAwarded",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Confirmed calendar event; never directly mutated by AI without explicit user confirmation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "assistant"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "date",
+        "startTime",
+        "endTime",
+        "timezone",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduleProposal": {
+      "title": "ScheduleProposal",
+      "description": "AI-generated schedule proposal awaiting explicit user confirmation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8
+        },
+        "conflictSummary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected", "expired"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "date",
+        "startTime",
+        "endTime",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Habit or routine schedule with optional private mode for health/medication privacy.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "localTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "isPrivate": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isWorkout": {
+          "type": "boolean"
+        },
+        "streakCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "localTime",
+        "timezone",
+        "isPrivate",
+        "isActive",
+        "streakCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HabitLog": {
+      "title": "HabitLog",
+      "description": "Daily check-in log for a habit or routine.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "habitId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "logDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["done", "skipped", "snoozed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "habitId", "logDate", "status", "createdAt"]
+    },
+    "Memory": {
+      "title": "Memory",
+      "description": "Structured personal memory entry controlled by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "memoryType": {
+          "type": "string",
+          "enum": ["profile", "routine", "project", "preference", "summary", "inference"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "isSensitive": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "memoryType",
+        "content",
+        "source",
+        "confidence",
+        "isSensitive",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyReview": {
+      "title": "DailyReview",
+      "description": "Daily reflection and energy check-in.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reviewDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "completedSummary": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "blockers": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "reflection": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "tomorrowFocus": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "energyLevel": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "reviewDate", "energyLevel", "createdAt", "updatedAt"]
+    },
+    "CustomReminder": {
+      "title": "CustomReminder",
+      "description": "User-scheduled custom reminder for background Service Worker and in-app notifications.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["affirmation", "prayer", "workout", "medication", "hydration", "focus", "custom"]
+        },
+        "time": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8
+        },
+        "days": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "isPrivate": {
+          "type": "boolean"
+        },
+        "ignoreQuietHours": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "time",
+        "days",
+        "isPrivate",
+        "ignoreQuietHours",
+        "enabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-scoped user profile, avatar customization, and cosmetic gamification XP/level."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User-owned projects."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "User-owned smart to-do tasks."
+    },
+    "/users/{userId}/calendarEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "User-owned confirmed calendar events."
+    },
+    "/users/{userId}/scheduleProposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/ScheduleProposal" },
+      "description": "AI-proposed calendar schedules awaiting explicit user confirmation."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "User-owned habits and private routines."
+    },
+    "/users/{userId}/habitLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HabitLog" },
+      "description": "Daily habit check-in logs."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/Memory" },
+      "description": "User-controlled Personal Memory Engine entries."
+    },
+    "/users/{userId}/dailyReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/DailyReview" },
+      "description": "User daily review & reflection entries."
+    },
+    "/users/{userId}/customReminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/CustomReminder" },
+      "description": "User-scheduled custom reminders (affirmations, prayers, workouts, medication, etc.)."
+    }
+  }
+}

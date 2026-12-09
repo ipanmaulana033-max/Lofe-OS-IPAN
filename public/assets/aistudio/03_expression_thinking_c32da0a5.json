@@ -1,0 +1,77 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "thinking",
+    "code_identifier": "thinking",
+    "display_name": "Curious Thinking",
+    "is_core_spec_state": true,
+    "spec_role": "Hand on chin while AI Buddy prepares a response, breaks down a project, or checks calendar conflicts",
+    "ui_placements": [
+      "AI Buddy chat typing/thinking indicator",
+      "Calendar AI schedule proposal card",
+      "Project step breakdown generator"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#8172E8",
+      "secondary_accent": "#8FC5F7",
+      "aura_gradient": [
+        "#EEEAF2",
+        "#8FC5F7"
+      ]
+    },
+    "recommended_outfit": "graphic_tee_olive",
+    "expression_details": {
+      "eyes": "Eyes glancing playfully upward-right toward floating thought cues",
+      "eyebrows": "One eyebrow curiously raised, other relaxed",
+      "mouth": "Cute closed-lip thoughtful smile (curious, never stressed or confused)",
+      "head_tilt": "8-degree inquisitive head tilt"
+    },
+    "pose_details": {
+      "framing": "Chest-up portrait (3/4 angle, directly inspired by Reference Photo 3)",
+      "posture": "Slightly leaned in as if pondering a fun puzzle",
+      "hands_and_arms": "Left hand with olive-grey smartwatch resting gently against chin/cheek (matching Photo 3 pose), right arm supporting left elbow",
+      "props": [
+        "Three soft 3D floating pastel spheres/sparkles in lavender (#8172E8) and sky blue (#8FC5F7) above right temple"
+      ]
+    },
+    "motion_and_fallback": {
+      "animated_loop": "2.8s gentle head nod with pulsing pastel lavender/sky thought orbs",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_thinking.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_thinking.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character portrait based on the young Indonesian man in the 3 reference photos, specifically inspired by his chin-on-hand pose in Photo 3. Keep exact facial likeness: warm medium-tan skin (#C99674), center-parted jet-black curtain bangs, dark olive-green crew-neck t-shirt with subtle coral-orange graphic, and smartwatch on left wrist. Left hand resting thoughtfully under chin, curious raised eyebrow, cute gentle inquisitive smile, eyes looking slightly upward toward three small floating pastel lavender (#8172E8) and sky-blue (#8FC5F7) thought sparkles. Soft pastel studio lighting, clean cream (#FFF7EA) backdrop, 3D Pixar-style cartoon render.",
+      "negative_prompt": "stressed, worried, frowning, biting nails, messy background, coffee cups, photorealistic, distorted fingers, text, watermark"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "life-os.avatar-expression.v1.1",
+  "character_id": "life_os_companion_user_v1",
+  "visual_identity_anchors": {
+    "art_style": "Stylized 3D cartoon character (Pixar/Nintendo-inspired soft tactile vinyl-matte shader), rounded friendly proportions, soft global illumination, clean pastel studio rim lighting",
+    "subject_demographics": "Young Indonesian male",
+    "proportions": {
+      "head_to_body_ratio": "1:5.5 semi-chibi stylized 3D companion",
+      "silhouette": "Approachable, compact, expressive hands and head for high readability at 48px-320px UI sizes"
+    },
+    "facial_features": {
+      "face_shape": "Soft round-oval face with warm full cheeks when smiling",
+      "skin_tone": {
+        "base_hex": "#C99674",
+        "description": "Warm medium-tan Southeast Asian complexion with subtle soft coral-peach subsurface cheek warmth (#FFA69E)"
+      },
+      "hair": {
+        "color_hex": "#1E1D26",
+        "style": "Straight-to-slightly-wavy jet-black hair, medium-short length, parted down the center with soft curtain bangs reaching eyebrow/temple level, neat tapered sides"
+      },
+      "eyes_and_brows": {
+        "eye_color_hex": "#2B211E",
+        "eye_shape": "Expressive warm dark-brown eyes with soft specular catchlights and joyful curved eye-smile creases",
+        "eyebrows": "Natural medium-thick dark eyebrows, expressive and friendly"
+      },
+      "signature_smile": "Bright, genuine open-tooth smile radiating warmth and optimism"
+    },
+    "signature_accessory": {
+      "item": "Rectangular modern smartwatch on left wrist",
+      "strap_color_hex": "#3A3F3B"
+    }
+  },
+  "expression": {
+    "id": "encouraging",
+    "code_identifier": "encouraging",
+    "display_name": "Supportive Encouraging",
+    "is_core_spec_state": true,
+    "spec_role": "Thumbs-up or supportive gesture for overloaded days, priority reviews, and streak continuation",
+    "ui_placements": [
+      "Overloaded day gentle banner",
+      "Streak 'continue today' card",
+      "AI Buddy motivational nudge"
+    ],
+    "theme_tokens": {
+      "primary_accent": "#FFA69E",
+      "secondary_accent": "#83D5B7",
+      "aura_gradient": [
+        "#FFF7EA",
+        "#FFA69E"
+      ]
+    },
+    "recommended_outfit": "graphic_tee_black",
+    "expression_details": {
+      "eyes": "Warm, confident, sparkling eyes full of belief in the user",
+      "eyebrows": "Uplifted, enthusiastic arch",
+      "mouth": "Warm, encouraging open smile",
+      "head_tilt": "5-degree confident nod tilt"
+    },
+    "pose_details": {
+      "framing": "Waist-up portrait",
+      "posture": "Upright, open chest, supportive forward energy",
+      "hands_and_arms": "Right hand giving a crisp, friendly thumbs-up gesture in foreground, left hand resting confidently on hip or lightly clenched in supportive cheer",
+      "props": [
+        "Small floating pastel coral (#FFA69E) heart-sparkle badge"
+      ]
+    },
+    "motion_and_fallback": {
+      "animated_loop": "2.4s upbeat thumbs-up bounce with warm glow pulse",
+      "reduced_motion_fallback": "/assets/avatar/static/user_v1_encouraging.webp",
+      "3d_asset_ref": "/assets/avatar/3d/user_v1_encouraging.glb"
+    },
+    "generation_prompt": {
+      "positive_prompt": "Stylized 3D cartoon character portrait based on the young Indonesian man in the 3 reference photos, keeping exact likeness: warm medium-tan skin (#C99674), center-parted jet-black curtain bangs, warm sparkling dark-brown eyes, and bright encouraging smile. Wearing relaxed black crew-neck graphic t-shirt with silver-white vintage emblem and smartwatch on left wrist. Giving an enthusiastic, friendly thumbs-up gesture with right hand, waist-up framing, soft pastel coral (#FFA69E) and mint (#83D5B7) rim lighting on clean cream (#FFF7EA) studio backdrop, Pixar-style 3D cartoon render.",
+      "negative_prompt": "aggressive, pointing finger, sarcastic smirk, sad, photorealistic, distorted hands, extra fingers, text, watermark"
+    }
+  }
+}
