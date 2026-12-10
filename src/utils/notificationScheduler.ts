@@ -219,13 +219,33 @@ export async function sendTestBackgroundNotification() {
   return true;
 }
 
+export async function triggerCustomReminderNow(
+  rem: CustomReminder,
+  dateStr: string,
+  onInAppNotify?: (
+    title: string,
+    body: string,
+    speechText: string,
+    reminder: CustomReminder,
+  ) => void,
+) {
+  const payload = formatNotificationPayload(rem, dateStr);
+  onInAppNotify?.(payload.title, payload.body, payload.speechText, rem);
+  await dispatchNotificationThroughSw(payload.title, payload.body, `lifeos-rem-${rem.id}`);
+}
+
 export async function checkAndTriggerDueReminders(params: {
   customReminders: CustomReminder[];
   habits: Habit[];
   timezone: string;
   quietHoursStart: string;
   quietHoursEnd: string;
-  onInAppNotify?: (title: string, body: string) => void;
+  onInAppNotify?: (
+    title: string,
+    body: string,
+    speechText: string,
+    reminder: CustomReminder,
+  ) => void;
 }) {
   const { timeHHMM, isoWeekday, dateStr } = getTimeAndWeekdayInTimezone(params.timezone);
   const alreadyFired = loadFiredForDate(dateStr);
@@ -245,7 +265,7 @@ export async function checkAndTriggerDueReminders(params: {
   for (const rem of due) {
     alreadyFired.add(rem.id);
     const payload = formatNotificationPayload(rem, dateStr);
-    params.onInAppNotify?.(payload.title, payload.body);
+    params.onInAppNotify?.(payload.title, payload.body, payload.speechText, rem);
     await dispatchNotificationThroughSw(payload.title, payload.body, `lifeos-rem-${rem.id}`);
   }
   saveFiredForDate(dateStr, alreadyFired);

@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  Circle,
   Coffee,
   Flame,
+  Maximize2,
   Pause,
   Play,
   RotateCcw,
@@ -15,7 +17,7 @@ import {
 import { useLifeOs } from '../context/LifeOsContext';
 import { CompanionAvatar } from './CompanionAvatar';
 import { MOOD_LABELS } from '../data/seedData';
-import { POMODORO_PRESETS, POMODORO_SESSION_XP } from '../utils/productivityRules';
+import { POMODORO_PRESETS, POMODORO_SESSION_XP, selectSessionFocusTasks } from '../utils/productivityRules';
 import type { AvatarMood, PomodoroPhase } from '../types/lifeos';
 
 function formatTimer(seconds: number): string {
@@ -59,6 +61,8 @@ export const PomodoroView: React.FC = () => {
     avatarStyle,
     isSpeaking,
     activeFocusTaskId,
+    pomodoroTaskIds,
+    pomodoroFullscreenOpen,
     focusSecondsLeft,
     focusTotalSeconds,
     focusRunning,
@@ -73,7 +77,8 @@ export const PomodoroView: React.FC = () => {
     selectPomodoroPreset,
     setCustomPomodoroDurations,
     switchPomodoroPhase,
-    attachFocusTask,
+    togglePomodoroTask,
+    openPomodoroFullscreen,
     toggleTaskComplete,
     triggerVoiceLine,
   } = useLifeOs();
@@ -87,10 +92,11 @@ export const PomodoroView: React.FC = () => {
     () => tasks.filter((t) => t.status !== 'done' && t.status !== 'archived'),
     [tasks],
   );
-  const activeTask = useMemo(
-    () => (activeFocusTaskId ? tasks.find((t) => t.id === activeFocusTaskId) : undefined),
-    [tasks, activeFocusTaskId],
+  const sessionTasks = useMemo(
+    () => selectSessionFocusTasks(tasks, pomodoroTaskIds, activeFocusTaskId, 4),
+    [tasks, pomodoroTaskIds, activeFocusTaskId],
   );
+  const activeTask = sessionTasks[0];
 
   const phaseMeta = PHASE_META[pomodoroPhase];
   const progressRatio =
@@ -210,19 +216,30 @@ export const PomodoroView: React.FC = () => {
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setCustomFocus(pomodoroDurations.focusMinutes);
-                setCustomShort(pomodoroDurations.shortBreakMinutes);
-                setCustomLong(pomodoroDurations.longBreakMinutes);
-                setShowCustomEditor((v) => !v);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FFF7EA] dark:bg-[#171524] border border-[#EEEAF2] dark:border-[#33304A] text-xs font-semibold text-[#302D42] dark:text-[#F4F2FA] hover:border-[#8172E8]"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#8172E8]" />
-              Durasi Kustom
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openPomodoroFullscreen}
+                data-testid="open-aod-btn"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#8172E8]/12 text-[#8172E8] dark:text-[#B5AAFF] text-xs font-semibold hover:bg-[#8172E8]/20"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                Always-On
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCustomFocus(pomodoroDurations.focusMinutes);
+                  setCustomShort(pomodoroDurations.shortBreakMinutes);
+                  setCustomLong(pomodoroDurations.longBreakMinutes);
+                  setShowCustomEditor((v) => !v);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FFF7EA] dark:bg-[#171524] border border-[#EEEAF2] dark:border-[#33304A] text-xs font-semibold text-[#302D42] dark:text-[#F4F2FA] hover:border-[#8172E8]"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#8172E8]" />
+                Durasi Kustom
+              </button>
+            </div>
           </div>
 
           {showCustomEditor && (
@@ -415,8 +432,9 @@ export const PomodoroView: React.FC = () => {
               size="hero"
               outfit={profile.avatarOutfit}
               accessory={profile.avatarAccessory}
+              renderMode={pomodoroFullscreenOpen ? 'sheet' : undefined}
               showParticles={companionMood === 'celebrating'}
-              animated={!profile.reducedMotion}
+              animated={!profile.reducedMotion && !pomodoroFullscreenOpen}
               isSpeaking={isSpeaking}
               transparentBg
               onPlayVoice={() => triggerVoiceLine(companionQuote, companionMood)}
@@ -440,51 +458,69 @@ export const PomodoroView: React.FC = () => {
             </button>
           </div>
 
-          {/* Linked Task Panel */}
+          {/* Linked Session Tasks Checklist */}
           <div className="rounded-3xl bg-white dark:bg-[#211F32] border border-[#EEEAF2] dark:border-[#33304A] p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-[#302D42] dark:text-[#F4F2FA] flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-[#8172E8]" />
-                Target Tugas Fokus
+                Daftar Task Sesi Ini
               </h2>
-              {activeTask && activeTask.status !== 'done' && (
-                <button
-                  type="button"
-                  onClick={() => toggleTaskComplete(activeTask.id)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#83D5B7]/25 text-[#1E5C45] dark:text-[#83D5B7] text-[11px] font-semibold"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  Tandai Selesai
-                </button>
-              )}
+              <span className="text-[11px] font-semibold text-[#8172E8]">
+                {pomodoroTaskIds.length > 0
+                  ? `${pomodoroTaskIds.length} dipilih`
+                  : `${sessionTasks.length} otomatis`}
+              </span>
             </div>
 
-            <select
-              value={activeFocusTaskId || ''}
-              onChange={(e) => attachFocusTask(e.target.value || null)}
-              aria-label="Pilih tugas untuk sesi Pomodoro"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF7EA] dark:bg-[#171524] border border-[#EEEAF2] dark:border-[#33304A] text-xs text-[#302D42] dark:text-[#F4F2FA]"
-            >
-              <option value="">Fokus Bebas (Tanpa Tugas Terikat)</option>
-              {openTasks.map((t) => (
-                <option key={t.id} value={t.id}>
-                  [{t.priority}] {t.title}
-                </option>
-              ))}
-            </select>
+            {openTasks.length === 0 ? (
+              <p className="text-xs text-[#777487] dark:text-[#A9A5C2]">
+                Semua tugas sudah selesai! Anda tetap bisa memulai sesi fokus bebas.
+              </p>
+            ) : (
+              <ul className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                {openTasks.slice(0, 8).map((t) => {
+                  const selected = pomodoroTaskIds.includes(t.id);
+                  return (
+                    <li key={t.id}>
+                      <button
+                        type="button"
+                        onClick={() => togglePomodoroTask(t.id)}
+                        className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl border text-left transition-colors ${
+                          selected
+                            ? 'border-[#8172E8] bg-[#8172E8]/10'
+                            : 'border-[#EEEAF2] dark:border-[#33304A] bg-[#FFF7EA] dark:bg-[#171524] hover:border-[#8172E8]/60'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          {selected ? (
+                            <CheckCircle2 className="w-4 h-4 text-[#8172E8] shrink-0" />
+                          ) : (
+                            <Circle className="w-4 h-4 text-[#777487] shrink-0" />
+                          )}
+                          <span className="text-xs font-semibold text-[#302D42] dark:text-[#F4F2FA] truncate">
+                            {t.title}
+                          </span>
+                        </span>
+                        <span className="text-[10px] font-semibold text-[#777487] dark:text-[#A9A5C2] shrink-0 flex items-center gap-1">
+                          {t.isDailyFocus && <Flame className="w-3 h-3 text-[#FFA69E]" />}
+                          {t.priority}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
 
-            {activeTask && (
-              <div className="rounded-2xl bg-[#FFF7EA] dark:bg-[#171524] p-3 flex items-center justify-between gap-2 text-xs">
-                <div className="min-w-0">
-                  <p className="font-semibold text-[#302D42] dark:text-[#F4F2FA] truncate">
-                    {activeTask.title}
-                  </p>
-                  <p className="text-[#777487] dark:text-[#A9A5C2]">
-                    {activeTask.priority} · {activeTask.category}
-                  </p>
-                </div>
-                <Flame className="w-4 h-4 text-[#FFA69E] shrink-0" />
-              </div>
+            {activeTask && activeTask.status !== 'done' && (
+              <button
+                type="button"
+                onClick={() => toggleTaskComplete(activeTask.id)}
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#83D5B7]/20 text-[#1E5C45] dark:text-[#83D5B7] text-xs font-semibold hover:bg-[#83D5B7]/30"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Tandai &ldquo;{activeTask.title}&rdquo; Selesai
+              </button>
             )}
           </div>
         </aside>

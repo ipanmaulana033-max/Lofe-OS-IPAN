@@ -82,6 +82,7 @@ export const SettingsView: React.FC = () => {
     addReminderPresetGroup,
     toggleCustomReminder,
     deleteCustomReminder,
+    testCustomReminder,
     resetAllDemoData,
   } = useLifeOs();
 
@@ -105,6 +106,7 @@ export const SettingsView: React.FC = () => {
   const [remTime, setRemTime] = useState('06:30');
   const [remDays, setRemDays] = useState<number[]>([1, 2, 3, 4, 5, 6, 7]);
   const [remMessage, setRemMessage] = useState('');
+  const [remSpeechText, setRemSpeechText] = useState('');
   const [remPrivate, setRemPrivate] = useState(false);
   const [remIgnoreQuiet, setRemIgnoreQuiet] = useState(false);
 
@@ -137,12 +139,14 @@ export const SettingsView: React.FC = () => {
       time: remTime,
       days: remDays,
       message: remMessage.trim() || undefined,
+      speechText: remSpeechText.trim() || undefined,
       isPrivate: remPrivate,
       ignoreQuietHours: remIgnoreQuiet,
       enabled: true,
     });
     setRemTitle('');
     setRemMessage('');
+    setRemSpeechText('');
     setRemPrivate(false);
     setRemIgnoreQuiet(false);
   };
@@ -264,7 +268,7 @@ export const SettingsView: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8172E8] text-white text-xs font-semibold hover:bg-[#6E5EE0] whitespace-nowrap"
             >
               <Volume2 className="w-4 h-4" />
-              Tes Suara Anime ({previewMood})
+              Tes Suara Web Speech ({previewMood})
             </button>
           </div>
 
@@ -505,15 +509,44 @@ export const SettingsView: React.FC = () => {
             </button>
           </div>
 
-          <input
-            type="text"
-            maxLength={300}
-            value={remMessage}
-            onChange={(e) => setRemMessage(e.target.value)}
-            placeholder="Pesan notifikasi opsional (kosongkan untuk pesan otomatis)..."
-            aria-label="Pesan pengingat kustom"
-            className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#211F32] border border-[#EEEAF2] dark:border-[#33304A] text-xs text-[#302D42] dark:text-[#F4F2FA]"
-          />
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+            <input
+              type="text"
+              maxLength={300}
+              value={remMessage}
+              onChange={(e) => setRemMessage(e.target.value)}
+              placeholder="Pesan notifikasi opsional (kosongkan untuk pesan otomatis)..."
+              aria-label="Pesan pengingat kustom"
+              className="md:col-span-6 px-3.5 py-2 rounded-xl bg-white dark:bg-[#211F32] border border-[#EEEAF2] dark:border-[#33304A] text-xs text-[#302D42] dark:text-[#F4F2FA]"
+            />
+            <div className="md:col-span-6 flex gap-2">
+              <input
+                type="text"
+                maxLength={300}
+                value={remSpeechText}
+                onChange={(e) => setRemSpeechText(e.target.value)}
+                placeholder="Narasi suara Web Speech (mis. Jangan Lupa Sholat Maghrib)..."
+                aria-label="Narasi suara Web Speech pengingat kustom"
+                className="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white dark:bg-[#211F32] border border-[#EEEAF2] dark:border-[#33304A] text-xs text-[#302D42] dark:text-[#F4F2FA]"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const preview =
+                    remSpeechText.trim() ||
+                    remMessage.trim() ||
+                    remTitle.trim() ||
+                    'Jangan Lupa Sholat Maghrib';
+                  triggerVoiceLine(preview, remCategory === 'prayer' ? 'encouraging' : 'greeting');
+                }}
+                aria-label="Tes narasi suara pengingat"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#211F32] border border-[#EEEAF2] dark:border-[#33304A] hover:border-[#8172E8] text-xs font-semibold text-[#8172E8] shrink-0 whitespace-nowrap"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                Tes Suara
+              </button>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -595,9 +628,27 @@ export const SettingsView: React.FC = () => {
                           .join(', ')}
                     {rem.ignoreQuietHours ? ' · Abaikan Quiet Hours' : ''}
                   </p>
+                  {!rem.isPrivate && (rem.speechText || rem.message) && (
+                    <p className="text-[11px] text-[#8172E8] dark:text-[#B5AAFF] mt-1 flex items-center gap-1 truncate">
+                      <Volume2 className="w-3 h-3 shrink-0" />
+                      <span className="truncate">
+                        Suara: &ldquo;{rem.speechText || rem.message}&rdquo;
+                      </span>
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => testCustomReminder(rem.id)}
+                    aria-label={`Tes suara notifikasi ${rem.title}`}
+                    data-testid={`test-reminder-${rem.id}`}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#8172E8]/40 bg-[#8172E8]/10 text-[#8172E8] dark:text-[#B5AAFF] text-[11px] font-semibold hover:bg-[#8172E8]/20"
+                  >
+                    <Volume2 className="w-3 h-3" />
+                    Tes
+                  </button>
                   <button
                     type="button"
                     onClick={() => toggleCustomReminder(rem.id)}
@@ -688,7 +739,7 @@ export const SettingsView: React.FC = () => {
 
           <div className="space-y-2.5 pt-1">
             <label className="flex items-center justify-between text-xs font-medium text-[#302D42] dark:text-[#F4F2FA]">
-              <span>Suara Pengisi Suara Anime (TTS)</span>
+              <span>Suara Narasi &amp; Penyemangat (Web Speech Gratis)</span>
               <input
                 type="checkbox"
                 checked={profile.voiceEnabled}

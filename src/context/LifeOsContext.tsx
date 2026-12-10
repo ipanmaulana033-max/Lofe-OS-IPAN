@@ -57,12 +57,14 @@ import {
   POMODORO_PRESETS,
   POMODORO_SESSION_XP,
   ROUTINE_CHECKIN_XP,
+  selectSessionFocusTasks,
 } from '../utils/productivityRules';
 import { playAnimeSfx, speakAnimeVoice } from '../utils/animeAudio';
 import {
   checkAndTriggerDueReminders,
   registerLifeOsServiceWorker,
   syncRemindersWithServiceWorker,
+  triggerCustomReminderNow,
 } from '../utils/notificationScheduler';
 
 const DEMO_STORAGE_KEY = 'life_os_demo_state_v1';
@@ -128,6 +130,8 @@ interface LifeOsContextValue {
   levelInfo: ReturnType<typeof calculateLevelInfo>;
   dailyQuestCompletedCount: number;
   activeFocusTaskId: string | null;
+  pomodoroTaskIds: string[];
+  pomodoroFullscreenOpen: boolean;
   focusSecondsLeft: number;
   focusTotalSeconds: number;
   focusRunning: boolean;
@@ -158,6 +162,9 @@ interface LifeOsContextValue {
   switchPomodoroPhase: (phase: PomodoroPhase, autoStart?: boolean) => void;
   resetPomodoroTimer: () => void;
   attachFocusTask: (taskId: string | null) => void;
+  togglePomodoroTask: (taskId: string) => void;
+  openPomodoroFullscreen: () => void;
+  closePomodoroFullscreen: () => void;
   // Task CRUD
   createTask: (input: {
     title: string;
@@ -201,6 +208,7 @@ interface LifeOsContextValue {
   addReminderPresetGroup: (items: Array<Omit<CustomReminder, 'id' | 'userId'>>) => Promise<void>;
   toggleCustomReminder: (reminderId: string) => Promise<void>;
   deleteCustomReminder: (reminderId: string) => Promise<void>;
+  testCustomReminder: (reminderId: string) => Promise<void>;
   // Memories & Reviews
   createMemory: (input: Omit<MemoryItem, 'id' | 'userId'>) => Promise<void>;
   toggleMemoryActive: (memoryId: string) => Promise<void>;
@@ -314,6 +322,8 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     () => Boolean(initialDemoCache?.dailyQuestAwardedToday),
   );
   const [activeFocusTaskId, setActiveFocusTaskId] = useState<string | null>(null);
+  const [pomodoroTaskIds, setPomodoroTaskIds] = useState<string[]>([]);
+  const [pomodoroFullscreenOpen, setPomodoroFullscreenOpen] = useState<boolean>(false);
   const [pomodoroPhase, setPomodoroPhase] = useState<PomodoroPhase>('focus');
   const [pomodoroPreset, setPomodoroPreset] = useState<PomodoroPresetKey>('classic');
   const [pomodoroDurations, setPomodoroDurations] = useState<PomodoroDurations>({
@@ -400,7 +410,7 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const triggerVoiceLine = useCallback(
     (text: string, mood: AvatarMood = avatarMood) => {
       if (!profile.voiceEnabled) return;
-      speakAnimeVoice({
+      void speakAnimeVoice({
         text,
         mood,
         enabled: profile.voiceEnabled,
@@ -484,6 +494,25 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   ]);
 
   useEffect(() => {
+    const speakReminder = (
+      title: string,
+      body: string,
+      speechText: string,
+      category?: CustomReminder['category'],
+    ) => {
+      playAnimeSfx('pop', profile.sfxEnabled);
+      addToast(`${title}: ${body}`, 'info');
+      if (speechText && profile.voiceEnabled) {
+        const mood: AvatarMood =
+          category === 'prayer' || category === 'affirmation'
+            ? 'encouraging'
+            : category === 'workout' || category === 'hydration'
+              ? 'active'
+              : 'greeting';
+        triggerVoiceLine(speechText, mood);
+      }
+    };
+
     const runCheck = () => {
       checkAndTriggerDueReminders({
         customReminders,
@@ -491,15 +520,37 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         timezone: profile.timezone,
         quietHoursStart: profile.quietHoursStart,
         quietHoursEnd: profile.quietHoursEnd,
-        onInAppNotify: (title, body) => {
-          playAnimeSfx('pop', profile.sfxEnabled);
-          addToast(`${title}: ${body}`, 'info');
+        onInAppNotify: (title, body, speechText, rem) => {
+          speakReminder(title, body, speechText, rem.category);
         },
       });
     };
     runCheck();
     const timer = window.setInterval(runCheck, 15000);
-    return () => window.clearInterval(timer);
+
+    const handleSwMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'REMINDER_FIRED' && event.data?.payload) {
+        const { title, body, speechText, category } = event.data.payload as {
+          title?: string;
+          body?: string;
+          speechText?: string;
+          category?: CustomReminder['category'];
+        };
+        if (title && body) {
+          speakReminder(title, body, speechText || body, category);
+        }
+      }
+    };
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', handleSwMessage);
+    }
+
+    return () => {
+      window.clearInterval(timer);
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', handleSwMessage);
+      }
+    };
   }, [
     customReminders,
     habits,
@@ -507,7 +558,9 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     profile.quietHoursStart,
     profile.quietHoursEnd,
     profile.sfxEnabled,
+    profile.voiceEnabled,
     addToast,
+    triggerVoiceLine,
   ]);
 
   const onPomodoroFinishRef = useRef<() => void>(() => {});
@@ -1382,6 +1435,7 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         days: cleanDays,
         title: input.title.trim().slice(0, 120),
         message: input.message?.trim().slice(0, 400) || undefined,
+        speechText: input.speechText?.trim().slice(0, 300) || undefined,
       };
       if (firebaseUser) {
         const path = `users/${uid}/customReminders/${id}`;
@@ -1393,6 +1447,7 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             time: reminder.time,
             days: reminder.days,
             ...(reminder.message ? { message: reminder.message } : {}),
+            ...(reminder.speechText ? { speechText: reminder.speechText } : {}),
             isPrivate: reminder.isPrivate,
             ignoreQuietHours: reminder.ignoreQuietHours,
             enabled: reminder.enabled,
@@ -1476,6 +1531,33 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     [firebaseUser, addToast],
   );
 
+  const testCustomReminder = useCallback(
+    async (reminderId: string) => {
+      const target = customReminders.find((r) => r.id === reminderId);
+      if (!target) return;
+      await triggerCustomReminderNow(target, todayDate, (title, body, speechText, rem) => {
+        playAnimeSfx('pop', profile.sfxEnabled);
+        addToast(`${title}: ${body}`, 'info');
+        if (speechText) {
+          const mood: AvatarMood =
+            rem.category === 'prayer' || rem.category === 'affirmation'
+              ? 'encouraging'
+              : rem.category === 'workout' || rem.category === 'hydration'
+                ? 'active'
+                : 'greeting';
+          void speakAnimeVoice({
+            text: speechText,
+            mood,
+            enabled: true,
+            onStart: () => setIsSpeaking(true),
+            onEnd: () => setIsSpeaking(false),
+          });
+        }
+      });
+    },
+    [customReminders, todayDate, profile.sfxEnabled, addToast],
+  );
+
   const getDurationSecondsForPhase = useCallback(
     (phase: PomodoroPhase, durs: PomodoroDurations = pomodoroDurations): number => {
       if (phase === 'short_break') return Math.max(1, durs.shortBreakMinutes) * 60;
@@ -1546,8 +1628,68 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setAvatarMood(pomodoroPhase === 'focus' ? 'neutral' : 'resting');
   }, [getDurationSecondsForPhase, pomodoroPhase]);
 
+  const enterBrowserFullscreenPortrait = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    try {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && typeof el.requestFullscreen === 'function') {
+        void Promise.resolve(el.requestFullscreen()).catch(() => {});
+      }
+      const orientationApi = window.screen?.orientation as
+        | { lock?: (orientation: string) => Promise<void> }
+        | undefined;
+      if (orientationApi && typeof orientationApi.lock === 'function') {
+        void Promise.resolve(orientationApi.lock('portrait')).catch(() => {});
+      }
+    } catch {
+      // Safe fallback when browser/iframe blocks native Fullscreen API
+    }
+  }, []);
+
+  const exitBrowserFullscreenPortrait = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    try {
+      if (document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+        void Promise.resolve(document.exitFullscreen()).catch(() => {});
+      }
+      const orientationApi = window.screen?.orientation as
+        | { unlock?: () => void }
+        | undefined;
+      if (orientationApi && typeof orientationApi.unlock === 'function') {
+        orientationApi.unlock();
+      }
+    } catch {
+      // Ignore exit errors
+    }
+  }, []);
+
+  const openPomodoroFullscreen = useCallback(() => {
+    setPomodoroFullscreenOpen(true);
+    enterBrowserFullscreenPortrait();
+  }, [enterBrowserFullscreenPortrait]);
+
+  const closePomodoroFullscreen = useCallback(() => {
+    setPomodoroFullscreenOpen(false);
+    exitBrowserFullscreenPortrait();
+  }, [exitBrowserFullscreenPortrait]);
+
   const attachFocusTask = useCallback((taskId: string | null) => {
     setActiveFocusTaskId(taskId);
+    if (taskId) {
+      setPomodoroTaskIds((prev) => (prev.includes(taskId) ? prev : [taskId, ...prev]));
+    }
+  }, []);
+
+  const togglePomodoroTask = useCallback((taskId: string) => {
+    setPomodoroTaskIds((prev) => {
+      if (prev.includes(taskId)) {
+        const next = prev.filter((id) => id !== taskId);
+        setActiveFocusTaskId((cur) => (cur === taskId ? next[0] || null : cur));
+        return next;
+      }
+      setActiveFocusTaskId((cur) => cur || taskId);
+      return [...prev, taskId];
+    });
   }, []);
 
   const startFocusTimer = useCallback(
@@ -1557,9 +1699,22 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const secs = mins * 60;
       setPomodoroPhase('focus');
       setActiveFocusTaskId(taskId);
+      setPomodoroTaskIds((prev) => {
+        const prevHasOpen = prev.some((id) => {
+          const found = tasks.find((t) => t.id === id);
+          return found && found.status !== 'done' && found.status !== 'archived';
+        });
+        if (prev.length > 0 && prevHasOpen) {
+          return taskId && !prev.includes(taskId) ? [taskId, ...prev] : prev;
+        }
+        const initialQueue = selectSessionFocusTasks(tasks, [], taskId, 4);
+        return initialQueue.map((t) => t.id);
+      });
       setFocusTotalSeconds(secs);
       setFocusSecondsLeft(secs);
       setFocusRunning(true);
+      setPomodoroFullscreenOpen(true);
+      enterBrowserFullscreenPortrait();
       setAvatarMood('focused');
       playAnimeSfx('pop', profile.sfxEnabled);
       if (target) {
@@ -1570,7 +1725,7 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         triggerVoiceLine(MOOD_LABELS.focused.voiceQuote, 'focused');
       }
     },
-    [tasks, pomodoroDurations.focusMinutes, profile.sfxEnabled, addToast, triggerVoiceLine],
+    [tasks, pomodoroDurations.focusMinutes, profile.sfxEnabled, addToast, triggerVoiceLine, enterBrowserFullscreenPortrait],
   );
 
   const toggleFocusTimer = useCallback(() => {
@@ -1578,22 +1733,28 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const next = !prev;
       if (pomodoroPhase === 'focus') {
         setAvatarMood(next ? 'focused' : 'encouraging');
+        if (next) {
+          setPomodoroFullscreenOpen(true);
+          enterBrowserFullscreenPortrait();
+        }
       } else {
         setAvatarMood('resting');
       }
       return next;
     });
-  }, [pomodoroPhase]);
+  }, [pomodoroPhase, enterBrowserFullscreenPortrait]);
 
   const stopFocusTimer = useCallback(() => {
     setFocusRunning(false);
+    setPomodoroFullscreenOpen(false);
+    exitBrowserFullscreenPortrait();
     setActiveFocusTaskId(null);
     setPomodoroPhase('focus');
     const secs = pomodoroDurations.focusMinutes * 60;
     setFocusTotalSeconds(secs);
     setFocusSecondsLeft(secs);
     setAvatarMood(getBaselineMoodForHour(getHourInTimezone(profile.timezone)));
-  }, [pomodoroDurations.focusMinutes, profile.timezone]);
+  }, [pomodoroDurations.focusMinutes, profile.timezone, exitBrowserFullscreenPortrait]);
 
   onPomodoroFinishRef.current = () => {
     setFocusRunning(false);
@@ -2043,6 +2204,8 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     levelInfo,
     dailyQuestCompletedCount,
     activeFocusTaskId,
+    pomodoroTaskIds,
+    pomodoroFullscreenOpen,
     focusSecondsLeft,
     focusTotalSeconds,
     focusRunning,
@@ -2067,6 +2230,9 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     switchPomodoroPhase,
     resetPomodoroTimer,
     attachFocusTask,
+    togglePomodoroTask,
+    openPomodoroFullscreen,
+    closePomodoroFullscreen,
     createTask,
     updateTask,
     toggleTaskComplete,
@@ -2088,6 +2254,7 @@ export const LifeOsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     addReminderPresetGroup,
     toggleCustomReminder,
     deleteCustomReminder,
+    testCustomReminder,
     createMemory,
     toggleMemoryActive,
     deleteMemory,

@@ -238,7 +238,7 @@ service cloud.firestore {
           'isPrivate', 'ignoreQuietHours', 'enabled', 'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
-          'userId', 'title', 'category', 'time', 'days', 'message',
+          'userId', 'title', 'category', 'time', 'days', 'message', 'speechText',
           'isPrivate', 'ignoreQuietHours', 'enabled', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.userId)
@@ -248,6 +248,7 @@ service cloud.firestore {
         && data.time is string && data.time.size() >= 4 && data.time.size() <= 8
         && data.days is list && data.days.size() >= 1 && data.days.size() <= 7
         && (!('message' in data) || (data.message is string && data.message.size() <= 400))
+        && (!('speechText' in data) || (data.speechText is string && data.speechText.size() <= 300))
         && data.isPrivate is bool
         && data.ignoreQuietHours is bool
         && data.enabled is bool
@@ -458,7 +459,7 @@ service cloud.firestore {
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
           && incoming().diff(existing()).affectedKeys().hasOnly([
-            'title', 'category', 'time', 'days', 'message',
+            'title', 'category', 'time', 'days', 'message', 'speechText',
             'isPrivate', 'ignoreQuietHours', 'enabled', 'updatedAt'
           ]);
         allow delete: if isValidId(userId) && isValidId(reminderId) && isVerifiedOwner(userId);

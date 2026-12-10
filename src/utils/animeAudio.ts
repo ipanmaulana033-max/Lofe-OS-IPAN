@@ -1,8 +1,8 @@
 import type { AvatarMood } from '../types/lifeos';
 
-const audioCache = new Map<string, string>();
-let activeAudioElement: HTMLAudioElement | null = null;
+let activeUtterance: SpeechSynthesisUtterance | null = null;
 let sharedAudioContext: AudioContext | null = null;
+let playbackRequestId = 0;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -50,14 +50,42 @@ export function playAnimeSfx(type: 'complete' | 'quest' | 'pop' | 'levelup', ena
 }
 
 export function stopAnimeVoice() {
-  if (activeAudioElement) {
-    activeAudioElement.pause();
-    activeAudioElement.currentTime = 0;
-    activeAudioElement = null;
-  }
+  playbackRequestId += 1;
+  activeUtterance = null;
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore synthesis cancel errors
+    }
   }
+}
+
+function selectPreferredIndonesianVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  if (!voices.length) return undefined;
+  const idVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('id'));
+  const preferred =
+    idVoices.find((v) => /gadis|ardi|google|natural|damayanti/i.test(v.name)) ||
+    idVoices[0];
+  return preferred || voices.find((v) => v.default) || voices[0];
+}
+
+async function resolveVoicesWithWarmup(): Promise<SpeechSynthesisVoice[]> {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const immediate = window.speechSynthesis.getVoices();
+  if (immediate.length > 0) return immediate;
+
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      window.speechSynthesis.removeEventListener?.('voiceschanged', finish);
+      resolve(window.speechSynthesis.getVoices());
+    };
+    window.speechSynthesis.addEventListener?.('voiceschanged', finish);
+    window.setTimeout(finish, 250);
+  });
 }
 
 export async function speakAnimeVoice(params: {
@@ -66,79 +94,97 @@ export async function speakAnimeVoice(params: {
   enabled: boolean;
   onStart?: () => void;
   onEnd?: () => void;
-}): Promise<{ source: 'gemini-tts' | 'browser-tts' | 'skipped' }> {
+}): Promise<{
+  source: 'browser-tts' | 'chime-fallback' | 'skipped';
+  error?: string;
+}> {
   const { text, mood, enabled, onStart, onEnd } = params;
-  if (!enabled || !text.trim()) {
+  const cleanText = text.replace(/[*_`#<>]/g, '').trim();
+  if (!enabled || !cleanText) {
     onEnd?.();
     return { source: 'skipped' };
   }
 
   stopAnimeVoice();
+  const currentReqId = playbackRequestId;
 
-  const cacheKey = `${mood}::${text.slice(0, 220)}`;
-  let base64Audio = audioCache.get(cacheKey);
+  // Unlock AudioContext immediately on user gesture so fallback chimes work smoothly
+  getAudioContext();
 
-  if (!base64Audio) {
-    try {
-      const response = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: text.slice(0, 240), mood }),
-      });
-      if (response.ok) {
-        const json = (await response.json()) as { audioBase64?: string };
-        if (json.audioBase64) {
-          base64Audio = json.audioBase64;
-          audioCache.set(cacheKey, base64Audio);
-        }
-      }
-    } catch {
-      // Fallback smoothly to browser Web Speech synthesis below
-    }
-  }
-
-  if (base64Audio) {
-    return new Promise((resolve) => {
-      const audio = new Audio(`data:audio/wav;base64,${base64Audio}`);
-      activeAudioElement = audio;
-      audio.onplay = () => onStart?.();
-      audio.onended = () => {
-        if (activeAudioElement === audio) activeAudioElement = null;
-        onEnd?.();
-        resolve({ source: 'gemini-tts' });
-      };
-      audio.onerror = () => {
-        if (activeAudioElement === audio) activeAudioElement = null;
-        onEnd?.();
-        resolve({ source: 'skipped' });
-      };
-      audio.play().catch(() => {
-        onEnd?.();
-        resolve({ source: 'skipped' });
-      });
-    });
-  }
-
-  // Browser Web Speech fallback for environments without GEMINI_API_KEY
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    const voices = await resolveVoicesWithWarmup();
+    if (currentReqId !== playbackRequestId) {
+      return { source: 'skipped' };
+    }
+
     return new Promise((resolve) => {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'id-ID';
-      utterance.pitch = mood === 'sleepy' || mood === 'resting' ? 0.96 : 1.12;
-      utterance.rate = mood === 'celebrating' ? 1.08 : 1.02;
-      utterance.onstart = () => onStart?.();
-      utterance.onend = () => {
+      let settled = false;
+      let started = false;
+      const finish = (
+        src: 'browser-tts' | 'chime-fallback' | 'skipped',
+        err?: string,
+      ) => {
+        if (settled) return;
+        settled = true;
+        activeUtterance = null;
         onEnd?.();
-        resolve({ source: 'browser-tts' });
+        resolve({ source: src, error: err });
       };
-      utterance.onerror = () => {
-        onEnd?.();
-        resolve({ source: 'skipped' });
-      };
-      window.speechSynthesis.speak(utterance);
+
+      try {
+        const utterance = new SpeechSynthesisUtterance(cleanText.slice(0, 280));
+        activeUtterance = utterance;
+        utterance.lang = 'id-ID';
+        const chosenVoice = selectPreferredIndonesianVoice(voices);
+        if (chosenVoice) {
+          utterance.voice = chosenVoice;
+        }
+        utterance.volume = 1.0;
+        utterance.pitch = mood === 'sleepy' || mood === 'resting' ? 0.96 : 1.06;
+        utterance.rate = mood === 'celebrating' ? 1.04 : 0.98;
+
+        // Guard against sandboxed iframes or browsers without installed TTS voices
+        const startGuardTimer = window.setTimeout(() => {
+          if (!started && !settled) {
+            playAnimeSfx('complete', true);
+            finish('chime-fallback');
+          }
+        }, 1400);
+
+        const safetyTimer = window.setTimeout(() => {
+          finish('browser-tts');
+        }, 12000);
+
+        utterance.onstart = () => {
+          started = true;
+          window.clearTimeout(startGuardTimer);
+          onStart?.();
+        };
+        utterance.onend = () => {
+          window.clearTimeout(startGuardTimer);
+          window.clearTimeout(safetyTimer);
+          finish('browser-tts');
+        };
+        utterance.onerror = () => {
+          window.clearTimeout(startGuardTimer);
+          window.clearTimeout(safetyTimer);
+          playAnimeSfx('complete', true);
+          finish('chime-fallback');
+        };
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+      } catch {
+        playAnimeSfx('complete', true);
+        finish('chime-fallback');
+      }
     });
   }
 
+  playAnimeSfx('complete', true);
   onEnd?.();
-  return { source: 'skipped' };
+  return { source: 'chime-fallback' };
 }

@@ -280,26 +280,31 @@ export function getDueRemindersForSlot(params: {
 }
 
 export function formatNotificationPayload(
-  reminder: Pick<CustomReminder, 'title' | 'category' | 'message' | 'isPrivate'>,
+  reminder: Pick<CustomReminder, 'title' | 'category' | 'message' | 'speechText' | 'isPrivate'>,
   dateStr: string,
-): { title: string; body: string } {
+): { title: string; body: string; speechText: string } {
   if (reminder.isPrivate) {
     return {
       title: 'LIFE OS · Pengingat Rutinitas',
       body: 'Ada jadwal pribadi yang sudah tiba. Buka aplikasi saat Anda siap.',
+      speechText: 'Ada jadwal pengingat pribadi yang sudah tiba.',
     };
   }
   if (reminder.category === 'affirmation') {
+    const body = reminder.message?.trim() || getAffirmationForDate(dateStr);
     return {
       title: `LIFE OS · ${reminder.title}`,
-      body: reminder.message?.trim() || getAffirmationForDate(dateStr),
+      body,
+      speechText: reminder.speechText?.trim() || body,
     };
   }
+  const body =
+    reminder.message?.trim() ||
+    'Waktunya check-in jadwal yang Anda atur. Make Every Day Count!';
   return {
     title: `LIFE OS · ${reminder.title}`,
-    body:
-      reminder.message?.trim() ||
-      'Waktunya check-in jadwal yang Anda atur. Make Every Day Count!',
+    body,
+    speechText: reminder.speechText?.trim() || reminder.message?.trim() || reminder.title,
   };
 }
 
@@ -586,3 +591,51 @@ export function getBaselineMoodForHour(hour: number): AvatarMood {
   if (hour >= 19 && hour < 22) return 'resting';
   return 'neutral';
 }
+
+export function selectSessionFocusTasks(
+  tasks: Task[],
+  selectedIds: string[],
+  activeTaskId: string | null,
+  maxDefault = 4,
+): Task[] {
+  const nonArchived = tasks.filter((t) => t.status !== 'archived');
+  const byId = new Map(nonArchived.map((t) => [t.id, t]));
+
+  if (selectedIds.length > 0) {
+    const resolved: Task[] = [];
+    for (const id of selectedIds) {
+      const found = byId.get(id);
+      if (found && !resolved.some((r) => r.id === found.id)) {
+        resolved.push(found);
+      }
+    }
+    if (resolved.length > 0) return resolved;
+  }
+
+  const queue: Task[] = [];
+  const pushUnique = (task: Task | undefined) => {
+    if (task && !queue.some((q) => q.id === task.id)) {
+      queue.push(task);
+    }
+  };
+
+  if (activeTaskId) {
+    pushUnique(byId.get(activeTaskId));
+  }
+
+  const priorityRank: Record<TaskPriority, number> = { P1: 4, P2: 3, P3: 2, P4: 1 };
+  const open = nonArchived
+    .filter((t) => t.status !== 'done')
+    .sort((a, b) => {
+      if (a.isDailyFocus !== b.isDailyFocus) return a.isDailyFocus ? -1 : 1;
+      return priorityRank[b.priority] - priorityRank[a.priority];
+    });
+
+  for (const t of open) {
+    if (queue.length >= maxDefault) break;
+    pushUnique(t);
+  }
+
+  return queue;
+}
+

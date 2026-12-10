@@ -10,6 +10,7 @@ import {
   Flame,
   Lightbulb,
   Lock,
+  Maximize2,
   Pause,
   Play,
   Sparkles,
@@ -63,6 +64,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
     startFocusTimer,
     toggleFocusTimer,
     stopFocusTimer,
+    openPomodoroFullscreen,
     toggleTaskComplete,
     logHabitCheckIn,
     confirmScheduleProposal,
@@ -263,6 +265,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               Selesaikan
+            </button>
+            <button
+              type="button"
+              onClick={openPomodoroFullscreen}
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white dark:bg-[#171524] border border-[#EEEAF2] dark:border-[#33304A] text-xs font-semibold text-[#8172E8] hover:border-[#8172E8]"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+              Always-On
             </button>
             <button
               type="button"

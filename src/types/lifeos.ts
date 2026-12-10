@@ -68,6 +68,7 @@ export interface CustomReminder {
   time: string; // HH:mm
   days: number[]; // 1=Mon .. 7=Sun
   message?: string;
+  speechText?: string;
   isPrivate: boolean;
   ignoreQuietHours: boolean;
   enabled: boolean;

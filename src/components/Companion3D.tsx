@@ -208,6 +208,7 @@ export const Companion3D: React.FC<Companion3DProps> = ({
       renderer = new THREE.WebGLRenderer({
         antialias: !isSoftwareGl,
         alpha: true,
+        preserveDrawingBuffer: isSoftwareGl,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -239,21 +240,25 @@ export const Companion3D: React.FC<Companion3DProps> = ({
     const scene = new THREE.Scene();
     scene.background = null; // Explicitly transparent background!
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    scene.environment = envTarget.texture;
-    roomEnv.dispose();
+    const disposables: Array<{ dispose: () => void }> = [];
+    if (!isSoftwareGl) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      const envTarget = pmrem.fromScene(roomEnv, 0.04);
+      scene.environment = envTarget.texture;
+      roomEnv.dispose();
+      disposables.push(envTarget, pmrem);
+    }
 
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 40);
     camera.position.set(0, 0.25, 5.15);
     camera.lookAt(0, 0.18, 0);
 
     // Three-point stylized vinyl-matte studio lighting
-    const hemiLight = new THREE.HemisphereLight(0xfff7ea, 0xbec9f0, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xfff7ea, 0xbec9f0, isSoftwareGl ? 1.25 : 0.85);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff3de, 1.45);
+    const keyLight = new THREE.DirectionalLight(0xfff3de, isSoftwareGl ? 1.65 : 1.45);
     keyLight.position.set(2.8, 4.2, 4.5);
     if (!isSoftwareGl) {
       keyLight.castShadow = true;
@@ -261,19 +266,18 @@ export const Companion3D: React.FC<Companion3DProps> = ({
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x8fc5f7, 0.9);
+    const rimLight = new THREE.DirectionalLight(0x8fc5f7, isSoftwareGl ? 1.05 : 0.9);
     rimLight.position.set(-3.2, 2.2, -2.5);
     scene.add(rimLight);
 
     // Track disposables
-    const disposables: Array<{ dispose: () => void }> = [envTarget, pmrem];
     const track = <T extends { dispose: () => void }>(item: T): T => {
       disposables.push(item);
       return item;
     };
 
-    const outfitColors = getEffectiveOutfitColors(outfit, mood);
-    const faceTex = track(createFaceCanvasTexture(mood));
+    const outfitColors = getEffectiveOutfitColors(outfit, livePropsRef.current.mood);
+    const faceTex = track(createFaceCanvasTexture(livePropsRef.current.mood));
     faceTex.anisotropy = isSoftwareGl ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy());
 
     // Materials (Vinyl-Matte Cel Studio Feel)
@@ -1001,7 +1005,8 @@ export const Companion3D: React.FC<Companion3DProps> = ({
       rafId = window.requestAnimationFrame(renderFrame);
     };
 
-    rafId = window.requestAnimationFrame(renderFrame);
+    // Paint initial pose synchronously so the canvas is never empty on first frame or mood switch
+    renderFrame(performance.now());
 
     return () => {
       disposed = true;
@@ -1018,7 +1023,7 @@ export const Companion3D: React.FC<Companion3DProps> = ({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [mood, outfit, accessory]);
+  }, [outfit, accessory]);
 
   if (webglFailed) {
     return null;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-os-cache-v3';
+const CACHE_NAME = 'life-os-cache-v5';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
@@ -178,18 +178,23 @@ function buildPayload(rem, dateStr) {
     return {
       title: 'LIFE OS · Pengingat Rutinitas',
       body: 'Ada jadwal pribadi yang sudah tiba. Buka aplikasi saat Anda siap.',
+      speechText: 'Ada jadwal pengingat pribadi yang sudah tiba.',
     };
   }
   if (rem.category === 'affirmation') {
     const idx = parseInt(dateStr.replace(/-/g, ''), 10) % AFFIRMATIONS.length;
+    const body = (rem.message && rem.message.trim()) || AFFIRMATIONS[idx || 0];
     return {
       title: `LIFE OS · ${rem.title}`,
-      body: (rem.message && rem.message.trim()) || AFFIRMATIONS[idx || 0],
+      body,
+      speechText: (rem.speechText && rem.speechText.trim()) || body,
     };
   }
+  const body = (rem.message && rem.message.trim()) || 'Waktunya check-in jadwal yang Anda atur.';
   return {
     title: `LIFE OS · ${rem.title}`,
-    body: (rem.message && rem.message.trim()) || 'Waktunya check-in jadwal yang Anda atur.',
+    body,
+    speechText: (rem.speechText && rem.speechText.trim()) || (rem.message && rem.message.trim()) || rem.title,
   };
 }
 
@@ -265,8 +270,22 @@ async function checkAndFireDueReminders(graceMinutes = 10) {
       badge: '/pwa-192x192.png',
       tag: `lifeos-rem-${rem.id}`,
       renotify: true,
-      data: { url: '/', reminderId: rem.id },
+      data: { url: '/', reminderId: rem.id, speechText: payload.speechText },
     });
+
+    const openClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of openClients) {
+      client.postMessage({
+        type: 'REMINDER_FIRED',
+        payload: {
+          reminderId: rem.id,
+          category: rem.category,
+          title: payload.title,
+          body: payload.body,
+          speechText: payload.speechText,
+        },
+      });
+    }
   }
 }
 

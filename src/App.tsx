@@ -21,6 +21,7 @@ import { OnboardingView } from './components/OnboardingView';
 import { HomeDashboard } from './components/HomeDashboard';
 import { TasksView } from './components/TasksView';
 import { PomodoroView } from './components/PomodoroView';
+import { PomodoroAlwaysOnOverlay } from './components/PomodoroAlwaysOnOverlay';
 import { CalendarView } from './components/CalendarView';
 import { ProjectsView } from './components/ProjectsView';
 import { RoutinesView } from './components/RoutinesView';
@@ -429,12 +430,15 @@ const LifeOsShell: React.FC = () => {
         </div>
       )}
 
+      {/* Always-On Portrait Fullscreen Focus Overlay */}
+      <PomodoroAlwaysOnOverlay />
+
       {/* Offline Indicator */}
       <OfflineIndicator />
 
       {/* Toast Stack */}
       {toasts.length > 0 && (
-        <div className="fixed bottom-20 lg:bottom-6 right-4 z-50 space-y-2 max-w-xs w-full pointer-events-none">
+        <div className="fixed bottom-20 lg:bottom-6 right-4 z-[60] space-y-2 max-w-xs w-full pointer-events-none">
           {toasts.map((t) => (
             <div
               key={t.id}

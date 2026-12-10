@@ -15,6 +15,7 @@ import {
   POMODORO_PRESETS,
   POMODORO_SESSION_XP,
   sanitizeContextForAi,
+  selectSessionFocusTasks,
 } from './productivityRules';
 import type { CalendarEvent, CustomReminder, Habit, MemoryItem, Project, Task } from '../types/lifeos';
 
@@ -227,6 +228,69 @@ test('getDueRemindersForSlot respects quiet hours, ignoreQuietHours, and private
   assert.equal(dueAtSubuh.length, 1);
   assert.equal(dueAtSubuh[0].id, 'rem_subuh');
 
-  const masked = formatNotificationPayload(reminders[2], '2026-12-09');
+  const masked = formatNotificationPayload(
+    {
+      ...reminders[2],
+      speechText: 'Jangan lupa minum obat malam',
+    },
+    '2026-12-09',
+  );
   assert.ok(!masked.body.includes('Obat'));
+  assert.ok(!masked.speechText.toLowerCase().includes('obat'));
+
+  const prayerPayload = formatNotificationPayload(
+    {
+      title: 'Sholat Maghrib',
+      category: 'prayer',
+      message: 'Waktunya Maghrib.',
+      speechText: 'Jangan Lupa Sholat Maghrib',
+      isPrivate: false,
+    },
+    '2026-12-09',
+  );
+  assert.equal(prayerPayload.speechText, 'Jangan Lupa Sholat Maghrib');
+});
+
+test('selectSessionFocusTasks prioritizes explicitly selected tasks and falls back to daily focus queue', () => {
+  const sampleTasks: Task[] = [
+    {
+      id: 't_p3',
+      userId: 'u1',
+      title: 'Rapikan catatan',
+      category: 'Work',
+      status: 'todo',
+      priority: 'P3',
+      isDailyFocus: false,
+      xpAwarded: false,
+      source: 'manual',
+    },
+    {
+      id: 't_focus',
+      userId: 'u1',
+      title: 'Draft KPI 2027',
+      category: 'Work',
+      status: 'todo',
+      priority: 'P1',
+      isDailyFocus: true,
+      xpAwarded: false,
+      source: 'manual',
+    },
+    {
+      id: 't_done',
+      userId: 'u1',
+      title: 'Sudah beres',
+      category: 'Work',
+      status: 'done',
+      priority: 'P2',
+      isDailyFocus: false,
+      xpAwarded: true,
+      source: 'manual',
+    },
+  ];
+
+  const explicit = selectSessionFocusTasks(sampleTasks, ['t_p3', 't_done'], null);
+  assert.deepEqual(explicit.map((t) => t.id), ['t_p3', 't_done']);
+
+  const fallback = selectSessionFocusTasks(sampleTasks, [], null, 2);
+  assert.deepEqual(fallback.map((t) => t.id), ['t_focus', 't_p3']);
 });

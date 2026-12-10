@@ -597,6 +597,10 @@
           "type": "string",
           "maxLength": 400
         },
+        "speechText": {
+          "type": "string",
+          "maxLength": 300
+        },
         "isPrivate": {
           "type": "boolean"
         },
